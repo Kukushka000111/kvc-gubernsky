@@ -22,3 +22,8 @@ tools/audit-output/
 *.db
 *.db-journal
 
+
+# Python & Word temporary files
+__pycache__/
+*.pyc
+~$*
