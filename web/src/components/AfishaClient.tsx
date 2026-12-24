@@ -426,7 +426,7 @@ export function AfishaClient({ initialData, categories, featured }: AfishaClient
 
         {/* Индикатор состояния и количество найденных */}
         <div className="mt-6 flex items-center justify-between text-sm text-[#5A5A5A]">
-          <p>{loading ? 'Обновляем афишу…' : `Найдено мероприятий: ${data.total}`}</p>
+          <p>{loading ? 'Обновляем афишу…' : data.summary.text}</p>
         </div>
 
         {/* Сетка карточек (3 колонки на десктопе) */}

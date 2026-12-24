@@ -4,7 +4,9 @@ import {
   filterEvents,
   moscowDateTime,
   parseEventFilters,
+  pluralEvents,
   queryEvents,
+  summarizeEvents,
   type EventRecord,
 } from '../src/lib/event-query';
 
@@ -170,6 +172,47 @@ describe('event-query: группировка сеансов и фильтрац
       total: 3,
     });
     expect(response.fallbackItems).toHaveLength(3);
+    expect(response.summary).toEqual({
+      total: 0,
+      pushkinCard: 0,
+      text: 'Найдено 0 мероприятий',
+    });
+  });
+
+  it('склоняет «мероприятие» и считает мероприятия по Пушкинской карте в сводке', () => {
+    expect(pluralEvents(1)).toBe('1 мероприятие');
+    expect(pluralEvents(4)).toBe('4 мероприятия');
+    expect(pluralEvents(5)).toBe('5 мероприятий');
+    expect(pluralEvents(11)).toBe('11 мероприятий');
+    expect(pluralEvents(21)).toBe('21 мероприятие');
+    expect(pluralEvents(22)).toBe('22 мероприятия');
+
+    expect(summarizeEvents([{ pushkinCard: false }, { pushkinCard: true }])).toEqual({
+      total: 2,
+      pushkinCard: 1,
+      text: 'Найдено 2 мероприятия · по Пушкинской карте: 1',
+    });
+
+    const all = queryEvents(SAMPLE_EVENTS, {}, NOW);
+    expect(all.summary).toEqual({
+      total: 3,
+      pushkinCard: 2,
+      text: 'Найдено 3 мероприятия · по Пушкинской карте: 2',
+    });
+
+    const withoutPushkin = queryEvents(SAMPLE_EVENTS, { category: 'kids' }, NOW);
+    expect(withoutPushkin.summary).toEqual({
+      total: 1,
+      pushkinCard: 0,
+      text: 'Найдено 1 мероприятие',
+    });
+
+    const onlyPushkin = queryEvents(SAMPLE_EVENTS, { pushkinCard: true }, NOW);
+    expect(onlyPushkin.summary).toEqual({
+      total: 2,
+      pushkinCard: 2,
+      text: 'Найдено 2 мероприятия · по Пушкинской карте: 2',
+    });
   });
 });
 

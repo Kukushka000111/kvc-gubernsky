@@ -22,6 +22,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       : {
           items: [],
           total: 0,
+          summary: { total: 0, pushkinCard: 0, text: 'Найдено 0 мероприятий' },
           counters: { today: 0, tomorrow: 0, weekend: 0, total: 0 },
           appliedFilters: {},
           fallbackItems: [],

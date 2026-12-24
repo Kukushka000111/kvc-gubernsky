@@ -469,9 +469,40 @@ export function nearestAvailableEvents(
     .slice(0, limit);
 }
 
+/** «1 мероприятие», «2 мероприятия», «5 мероприятий». */
+export function pluralEvents(count: number): string {
+  const mod10 = Math.abs(count) % 10;
+  const mod100 = Math.abs(count) % 100;
+  let word = 'мероприятий';
+  if (mod10 === 1 && mod100 !== 11) word = 'мероприятие';
+  else if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) word = 'мероприятия';
+  return `${count} ${word}`;
+}
+
+export interface EventsSummary {
+  total: number;
+  pushkinCard: number;
+  text: string;
+}
+
+/** Сводка по текущей выборке: общее число мероприятий и сколько из них по Пушкинской карте. */
+export function summarizeEvents(
+  items: readonly Pick<EventCard, 'pushkinCard'>[],
+): EventsSummary {
+  const total = items.length;
+  const pushkinCard = items.filter((item) => item.pushkinCard).length;
+  const base = `Найдено ${pluralEvents(total)}`;
+  return {
+    total,
+    pushkinCard,
+    text: pushkinCard > 0 ? `${base} · по Пушкинской карте: ${pushkinCard}` : base,
+  };
+}
+
 export interface EventsResponse {
   items: EventCard[];
   total: number;
+  summary: EventsSummary;
   counters: EventCounters;
   appliedFilters: EventFilters;
   fallbackItems: EventCard[];
@@ -487,6 +518,7 @@ export function queryEvents(
   return {
     items,
     total: items.length,
+    summary: summarizeEvents(items),
     counters: computeCounters(events, now),
     appliedFilters: filters,
     fallbackItems: items.length === 0 ? nearestAvailableEvents(events, now, 3) : [],
