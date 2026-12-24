@@ -35,6 +35,75 @@ body {
   outline-offset: 2px;
 }
 
+/* Микро-анимации интерфейса с уважением к prefers-reduced-motion */
+@keyframes editorialFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroProgressFill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-slide-enter {
+    animation: editorialFadeIn 0.35s ease-out both;
+  }
+
+  .hero-progress-bar {
+    animation: heroProgressFill 6.5s linear forwards;
+  }
+
+  .afisha-card {
+    animation: editorialFadeIn 0.3s ease-out both;
+  }
+
+  .ticket-modal-backdrop {
+    animation: modalBackdropIn 0.2s ease-out both;
+  }
+
+  .ticket-modal-panel {
+    animation: modalPanelIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-progress-bar {
+    width: 100%;
+  }
+}
+
 /* Версия для слабовидящих (сохраняется в localStorage через data-a11y="high-contrast") */
 html[data-a11y="high-contrast"] {
   font-size: 118.75%;

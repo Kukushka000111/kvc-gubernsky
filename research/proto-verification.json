@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-24T16:04:03.600Z",
+  "generatedAt": "2026-12-24T16:40:26.491Z",
   "baseUrl": "http://localhost:3000",
   "server": {
-    "reusedExisting": true,
-    "mode": "existing",
-    "command": null
+    "reusedExisting": false,
+    "mode": "start",
+    "command": "npm --prefix web run start"
   },
   "browser": {
     "executablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
@@ -15,33 +15,33 @@
       "file": "research/screenshots/proto/proto-home-desktop.png",
       "width": 1440,
       "height": 900,
-      "bytes": 85040
+      "bytes": 106723
     },
     {
       "file": "research/screenshots/proto/proto-afisha-grouped.png",
       "width": 1440,
       "height": 900,
-      "bytes": 103792,
+      "bytes": 115307,
       "checks": {
         "summary": {
-          "top": 110,
-          "bottom": 130,
+          "top": 223,
+          "bottom": 243,
           "left": 92,
           "right": 443,
           "fullyVisible": true
         },
         "badge": {
-          "top": 645,
-          "bottom": 669,
-          "left": 105,
-          "right": 184,
+          "top": 381,
+          "bottom": 405,
+          "left": 103,
+          "right": 180,
           "fullyVisible": true
         },
         "title": {
-          "top": 725,
-          "bottom": 750,
-          "left": 113,
-          "right": 474,
+          "top": 431,
+          "bottom": 473,
+          "left": 109,
+          "right": 374,
           "fullyVisible": true
         }
       }
@@ -50,21 +50,21 @@
       "file": "research/screenshots/proto/proto-filter-pushkin.png",
       "width": 1440,
       "height": 900,
-      "bytes": 105282,
+      "bytes": 139699,
       "checks": {
         "summary": {
-          "top": 110,
-          "bottom": 130,
+          "top": 223,
+          "bottom": 243,
           "left": 92,
           "right": 438,
           "fullyVisible": true
         },
         "firstCard": {
-          "top": 146,
-          "bottom": 860,
+          "top": 41,
+          "bottom": 499,
           "left": 92,
-          "right": 495,
-          "fullyVisible": true
+          "right": 391,
+          "fullyVisible": false
         },
         "cardsCount": 4
       }
@@ -73,19 +73,19 @@
       "file": "research/screenshots/proto/proto-event-detail.png",
       "width": 1440,
       "height": 900,
-      "bytes": 140196,
+      "bytes": 145930,
       "checks": {
         "showingsCount": 6,
         "allShowingsVisible": true,
         "h1": {
-          "top": 96,
-          "bottom": 136,
+          "top": 153,
+          "bottom": 193,
           "left": 524,
           "right": 1348,
           "fullyVisible": true
         },
         "lastShowing": {
-          "top": 796,
+          "top": 806,
           "bottom": 884,
           "left": 525,
           "right": 1347,
@@ -97,7 +97,7 @@
       "file": "research/screenshots/proto/proto-ticket-modal.png",
       "width": 1440,
       "height": 900,
-      "bytes": 138626,
+      "bytes": 289181,
       "checks": {
         "modalTitle": "Переход к билетному оператору",
         "linkHref": "https://kostromakoncert.ru/shows/event/3702-Muzykalnaya-skazka-Zaklyatie-bolotnogo-tsarstva",
@@ -108,21 +108,21 @@
       "file": "research/screenshots/proto/proto-alt-date-error.png",
       "width": 1440,
       "height": 900,
-      "bytes": 121786,
+      "bytes": 132047,
       "checks": {
         "alertText": "Дата начала периода не может быть позже даты окончания",
         "dateFrom": "2027-02-10",
         "dateTo": "2027-02-01",
         "alert": {
-          "top": 344,
-          "bottom": 394,
+          "top": 388,
+          "bottom": 438,
           "left": 92,
           "right": 1348,
           "fullyVisible": true
         },
         "panel": {
-          "top": 158,
-          "bottom": 324,
+          "top": 197,
+          "bottom": 332,
           "left": 92,
           "right": 1348,
           "fullyVisible": true
@@ -133,19 +133,19 @@
       "file": "research/screenshots/proto/proto-alt-empty.png",
       "width": 1440,
       "height": 900,
-      "bytes": 77823,
+      "bytes": 110549,
       "checks": {
         "query": "несуществующийконцерт",
         "emptyHeading": {
-          "top": 355,
-          "bottom": 383,
+          "top": 316,
+          "bottom": 344,
           "left": 125,
           "right": 1315,
           "fullyVisible": true
         },
         "fallbackHeading": {
-          "top": 540,
-          "bottom": 572,
+          "top": 501,
+          "bottom": 533,
           "left": 92,
           "right": 1348,
           "fullyVisible": true
@@ -157,22 +157,22 @@
       "file": "research/screenshots/proto/proto-alt-soldout.png",
       "width": 1440,
       "height": 900,
-      "bytes": 126302,
+      "bytes": 128135,
       "checks": {
         "statusLabel": "Билеты раскуплены",
         "buttonLabel": "Мест нет",
         "buttonDisabled": true,
         "badge": {
-          "top": 464,
-          "bottom": 486,
-          "left": 709,
-          "right": 851,
+          "top": 455,
+          "bottom": 478,
+          "left": 761,
+          "right": 893,
           "fullyVisible": true
         },
         "button": {
-          "top": 475,
-          "bottom": 519,
-          "left": 1215,
+          "top": 466,
+          "bottom": 510,
+          "left": 1207,
           "right": 1327,
           "fullyVisible": true
         }
@@ -182,7 +182,7 @@
       "file": "research/screenshots/proto/proto-a11y.png",
       "width": 1440,
       "height": 900,
-      "bytes": 88683,
+      "bytes": 104447,
       "checks": {
         "dataA11y": "high-contrast",
         "localStorage": "high-contrast",
@@ -194,7 +194,7 @@
       "file": "research/screenshots/proto/proto-mobile.png",
       "width": 390,
       "height": 844,
-      "bytes": 37011
+      "bytes": 35005
     }
   ],
   "api": {
@@ -417,10 +417,15 @@
       "file": "research/screenshots/proto/proto-mobile.png",
       "width": 390,
       "height": 844,
-      "bytes": 37011
+      "bytes": 35005
     }
   },
   "checks": [
+    {
+      "name": "Временный сервер Next.js поднят на http://localhost:3000",
+      "passed": true,
+      "details": "npm --prefix web run start"
+    },
     {
       "name": "GET /api/events — статус 200",
       "passed": true,
@@ -484,7 +489,7 @@
     {
       "name": "Афиша: видны сводка и бейдж «6 сеансов» у «Заклятия болотного царства»",
       "passed": true,
-      "details": "summary={\"top\":110,\"bottom\":130,\"left\":92,\"right\":443,\"fullyVisible\":true}, badge={\"top\":645,\"bottom\":669,\"left\":105,\"right\":184,\"fullyVisible\":true}, title={\"top\":725,\"bottom\":750,\"left\":113,\"right\":474,\"fullyVisible\":true}"
+      "details": "summary={\"top\":223,\"bottom\":243,\"left\":92,\"right\":443,\"fullyVisible\":true}, badge={\"top\":381,\"bottom\":405,\"left\":103,\"right\":180,\"fullyVisible\":true}, title={\"top\":431,\"bottom\":473,\"left\":109,\"right\":374,\"fullyVisible\":true}"
     },
     {
       "name": "UC1: фильтр «Пушкинская карта» обновил сводку и карточки",
@@ -499,7 +504,7 @@
     {
       "name": "Карточка события: все 6 сеансов видны на скриншоте 1440×900",
       "passed": true,
-      "details": "scrollY=118, h1={\"top\":96,\"bottom\":136,\"left\":524,\"right\":1348,\"fullyVisible\":true}, last={\"top\":796,\"bottom\":884,\"left\":525,\"right\":1347,\"fullyVisible\":true}"
+      "details": "scrollY=57, h1={\"top\":153,\"bottom\":193,\"left\":524,\"right\":1348,\"fullyVisible\":true}, last={\"top\":806,\"bottom\":884,\"left\":525,\"right\":1347,\"fullyVisible\":true}"
     },
     {
       "name": "Модальное окно TicketModal: переход на «Кострома-Концерт» через HTTPS",
@@ -514,12 +519,12 @@
     {
       "name": "Отклонение А2 в UI: пустое состояние и 3 ближайших мероприятия из fallbackItems",
       "passed": true,
-      "details": "status=200, fallbackCards=3, empty={\"top\":355,\"bottom\":383,\"left\":125,\"right\":1315,\"fullyVisible\":true}, fallbackHeading={\"top\":540,\"bottom\":572,\"left\":92,\"right\":1348,\"fullyVisible\":true}"
+      "details": "status=200, fallbackCards=3, empty={\"top\":316,\"bottom\":344,\"left\":125,\"right\":1315,\"fullyVisible\":true}, fallbackHeading={\"top\":501,\"bottom\":533,\"left\":92,\"right\":1348,\"fullyVisible\":true}"
     },
     {
       "name": "Отклонение А3 в UI: статус «Билеты раскуплены» и заблокированная кнопка «Мест нет»",
       "passed": true,
-      "details": "disabled=true, badge={\"top\":464,\"bottom\":486,\"left\":709,\"right\":851,\"fullyVisible\":true}, button={\"top\":475,\"bottom\":519,\"left\":1215,\"right\":1327,\"fullyVisible\":true}"
+      "details": "disabled=true, badge={\"top\":455,\"bottom\":478,\"left\":761,\"right\":893,\"fullyVisible\":true}, button={\"top\":466,\"bottom\":510,\"left\":1207,\"right\":1327,\"fullyVisible\":true}"
     },
     {
       "name": "Режим для слабовидящих: data-a11y=\"high-contrast\", localStorage и увеличенный шрифт",

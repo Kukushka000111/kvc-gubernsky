@@ -3,9 +3,26 @@
 const TZ = 'Europe/Moscow';
 
 const dayMonth = new Intl.DateTimeFormat('ru-RU', { timeZone: TZ, day: 'numeric', month: 'long' });
+const dayNumber = new Intl.DateTimeFormat('ru-RU', { timeZone: TZ, day: 'numeric' });
+const monthShort = new Intl.DateTimeFormat('ru-RU', { timeZone: TZ, month: 'short' });
 const weekdayShort = new Intl.DateTimeFormat('ru-RU', { timeZone: TZ, weekday: 'short' });
 const weekdayLong = new Intl.DateTimeFormat('ru-RU', { timeZone: TZ, weekday: 'long' });
 const time = new Intl.DateTimeFormat('ru-RU', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
+
+export function formatEventDateParts(iso: string | Date): {
+  day: string;
+  monthShort: string;
+  time: string;
+  weekdayShort: string;
+} {
+  const date = new Date(iso);
+  return {
+    day: dayNumber.format(date),
+    monthShort: monthShort.format(date).replace(/\.$/, '').toUpperCase(),
+    time: time.format(date),
+    weekdayShort: weekdayShort.format(date).replace(/\.$/, '').toUpperCase(),
+  };
+}
 
 export function formatDayMonth(iso: string | Date): string {
   return dayMonth.format(new Date(iso));

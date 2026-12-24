@@ -29,7 +29,24 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         };
 
   const allItems = allResult.ok ? allResult.data.items : initialData.items;
-  const featured = allItems.find((item) => item.isFeatured) ?? allItems[0] ?? null;
+  const preferredSlugs = [
+    'shchelkunchik',
+    'zaklyatie-bolotnogo-tsarstva',
+    'sluzhebnyj-roman',
+  ];
+  const featuredEvents = preferredSlugs
+    .map((slug) => allItems.find((item) => item.slug === slug))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
-  return <AfishaClient initialData={initialData} categories={categories} featured={featured} />;
+  if (featuredEvents.length === 0 && allItems.length > 0) {
+    featuredEvents.push(...allItems.slice(0, 3));
+  }
+
+  return (
+    <AfishaClient
+      initialData={initialData}
+      categories={categories}
+      featuredEvents={featuredEvents}
+    />
+  );
 }
