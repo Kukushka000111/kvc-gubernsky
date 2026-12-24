@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Афиша: концерт ансамбля Самоцветы">
+  <rect width="600" height="800" fill="#F3ECDD"/>
+  <g transform="translate(300 300)">
+    <circle r="190" fill="#141414"/>
+    <circle r="150" fill="none" stroke="#2C2C2C" stroke-width="2"/>
+    <circle r="120" fill="none" stroke="#2C2C2C" stroke-width="2"/>
+    <circle r="90" fill="none" stroke="#2C2C2C" stroke-width="2"/>
+    <circle r="60" fill="#E06A2C"/>
+    <circle r="8" fill="#F3ECDD"/>
+  </g>
+  <g fill="#E06A2C"><path d="M80 70 l18 -18 18 18 -18 18z"/><path d="M500 520 l14 -14 14 14 -14 14z"/></g>
+  <text x="48" y="620" font-family="Golos Text, Arial, sans-serif" font-size="88" font-weight="700" fill="#141414">Самоцветы</text>
+  <text x="48" y="672" font-family="Golos Text, Arial, sans-serif" font-size="30" fill="#E06A2C">песни ВИА 70–80-х</text>
+  <text x="48" y="740" font-family="Golos Text, Arial, sans-serif" font-size="22" fill="#5A5A5A">КВЦ «Губернский» · 12+</text>
+</svg>

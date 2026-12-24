@@ -16,3 +16,9 @@ Thumbs.db
 
 # Audit runtime artifacts
 tools/audit-output/
+
+# Next.js / Prisma
+.next/
+*.db
+*.db-journal
+

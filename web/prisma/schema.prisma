@@ -1,0 +1,83 @@
+// Модель данных сайта КВЦ «Губернский».
+// SQLite не поддерживает enum, поэтому статусы хранятся строками,
+// допустимые значения перечислены в комментариях и проверяются в коде.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Hall {
+  id               String          @id @default(cuid())
+  name             String
+  capacityTotal    Int
+  capacityParterre Int
+  capacityBalcony  Int
+  stageWidthM      Float
+  stageDepthM      Float
+  description      String
+  events           Event[]
+  rentalRequests   RentalRequest[]
+}
+
+model Category {
+  id     String  @id @default(cuid())
+  slug   String  @unique
+  name   String
+  events Event[]
+}
+
+model Event {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  title       String
+  subtitle    String?
+  description String
+  ageRating   String // "0+" | "6+" | "12+" | "16+" | "18+"
+  pushkinCard Boolean   @default(false)
+  posterUrl   String
+  isFeatured  Boolean   @default(false)
+  categoryId  String
+  category    Category  @relation(fields: [categoryId], references: [id])
+  hallId      String
+  hall        Hall      @relation(fields: [hallId], references: [id])
+  createdAt   DateTime  @default(now())
+  showings    Showing[]
+
+  @@index([categoryId])
+}
+
+model Showing {
+  id          String   @id @default(cuid())
+  eventId     String
+  event       Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  startsAt    DateTime
+  priceMinRub Int
+  priceMaxRub Int
+  status      String // "on_sale" | "sold_out" | "archived"
+  ticketUrl   String
+
+  @@index([eventId])
+  @@index([startsAt])
+}
+
+// Заложено для 2-го полугодия: онлайн-заявка на аренду зала с проверкой занятости дат.
+model RentalRequest {
+  id           String   @id @default(cuid())
+  hallId       String
+  hall         Hall     @relation(fields: [hallId], references: [id])
+  eventDate    DateTime
+  orgName      String
+  contactPhone String
+  contactEmail String
+  guestsCount  Int
+  notes        String?
+  status       String   @default("new") // "new" | "approved" | "rejected"
+  createdAt    DateTime @default(now())
+
+  @@index([hallId, eventDate])
+}

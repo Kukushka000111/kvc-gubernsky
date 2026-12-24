@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Афиша: балет Щелкунчик">
+  <rect width="600" height="800" fill="#F4EFE6"/>
+  <rect x="0" y="0" width="600" height="420" fill="#7A1517"/>
+  <g fill="#F4EFE6" opacity=".9">
+    <circle cx="90" cy="80" r="3"/><circle cx="200" cy="140" r="2"/><circle cx="330" cy="60" r="3"/>
+    <circle cx="470" cy="120" r="2"/><circle cx="540" cy="220" r="3"/><circle cx="60" cy="260" r="2"/>
+  </g>
+  <g transform="translate(300 300)">
+    <rect x="-40" y="-150" width="80" height="60" fill="#141414"/>
+    <rect x="-55" y="-92" width="110" height="10" fill="#141414"/>
+    <circle cx="0" cy="-40" r="44" fill="#F1D6B8"/>
+    <rect x="-36" y="-14" width="72" height="24" fill="#FFFFFF"/>
+    <rect x="-60" y="10" width="120" height="150" fill="#1B365D"/>
+    <g stroke="#D9B44A" stroke-width="5"><path d="M-40 40 H40 M-40 75 H40 M-40 110 H40"/></g>
+  </g>
+  <text x="300" y="560" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="88" font-weight="700" fill="#141414">Щелкунчик</text>
+  <line x1="200" y1="600" x2="400" y2="600" stroke="#C82829" stroke-width="4"/>
+  <text x="300" y="650" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="28" fill="#5A5A5A">балет П. И. Чайковского</text>
+  <text x="300" y="740" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="22" letter-spacing="6" fill="#141414">КВЦ «ГУБЕРНСКИЙ» · 6+</text>
+</svg>

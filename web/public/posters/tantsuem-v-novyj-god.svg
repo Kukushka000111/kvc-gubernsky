@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Афиша: концертная программа Танцуем в Новый год">
+  <rect width="600" height="800" fill="#141414"/>
+  <g fill="none" stroke-width="18" stroke-linecap="round">
+    <path d="M-20 260 C120 160 240 360 380 240 S620 200 640 120" stroke="#C82829"/>
+    <path d="M-20 340 C140 260 260 440 400 320 S620 290 640 220" stroke="#F2C14E"/>
+    <path d="M-20 420 C160 360 280 520 420 400 S620 380 640 320" stroke="#FFFFFF"/>
+  </g>
+  <g fill="#F2C14E">
+    <path d="M470 520 l10 24 26 2 -20 16 7 25 -23 -14 -23 14 7 -25 -20 -16 26 -2z"/>
+    <path d="M90 110 l6 14 15 1 -12 9 4 15 -13 -8 -13 8 4 -15 -12 -9 15 -1z"/>
+  </g>
+  <text x="48" y="600" font-family="Golos Text, Arial, sans-serif" font-size="74" font-weight="700" fill="#FFFFFF">Танцуем</text>
+  <text x="48" y="676" font-family="Golos Text, Arial, sans-serif" font-size="74" font-weight="700" fill="#F2C14E">в Новый год!</text>
+  <text x="48" y="740" font-family="Golos Text, Arial, sans-serif" font-size="22" fill="#BDBDBD">Студия танца КВЦ «Губернский» · 0+</text>
+</svg>

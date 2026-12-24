@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Афиша: Заклятие болотного царства">
+  <rect width="600" height="800" fill="#1F3A2E"/>
+  <circle cx="440" cy="170" r="90" fill="#E8DFA8"/>
+  <circle cx="470" cy="150" r="80" fill="#1F3A2E"/>
+  <path d="M0 520 Q150 470 300 520 T600 520 V800 H0Z" fill="#2E5A43"/>
+  <path d="M0 590 Q150 550 300 590 T600 590 V800 H0Z" fill="#3C6E52"/>
+  <g stroke="#0F2219" stroke-width="6" fill="none" stroke-linecap="round">
+    <path d="M80 590 V430 M80 450 L50 410 M80 470 L110 430"/>
+    <path d="M520 600 V410 M520 440 L490 400 M520 470 L550 430"/>
+    <path d="M150 600 C150 560 140 540 130 520"/>
+  </g>
+  <ellipse cx="300" cy="610" rx="70" ry="18" fill="#0F2219" opacity=".5"/>
+  <circle cx="275" cy="585" r="9" fill="#E8DFA8"/><circle cx="325" cy="585" r="9" fill="#E8DFA8"/>
+  <text x="48" y="96" font-family="Golos Text, Arial, sans-serif" font-size="24" letter-spacing="4" fill="#E8DFA8">МУЗЫКАЛЬНАЯ СКАЗКА</text>
+  <text x="48" y="690" font-family="Golos Text, Arial, sans-serif" font-size="58" font-weight="700" fill="#FFFFFF">Заклятие</text>
+  <text x="48" y="748" font-family="Golos Text, Arial, sans-serif" font-size="40" font-weight="500" fill="#E8DFA8">болотного царства</text>
+  <text x="552" y="96" text-anchor="end" font-family="Golos Text, Arial, sans-serif" font-size="28" font-weight="700" fill="#E8DFA8">0+</text>
+</svg>

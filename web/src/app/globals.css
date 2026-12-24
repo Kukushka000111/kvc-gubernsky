@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #ffffff;
+  --bg-surface: #f7f7f5;
+  --text-primary: #141414;
+  --text-secondary: #5a5a5a;
+  --accent-red: #c82829;
+  --accent-red-hover: #a61e1f;
+  --badge-pushkin: #1b365d;
+  --border-subtle: #e5e5e0;
+}
+
+@theme inline {
+  --color-background: var(--bg-page);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-golos), "Golos Text", Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-golos), "Golos Text", Arial, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Видимый фокус для навигации с клавиатуры */
+:focus-visible {
+  outline: 3px solid var(--accent-red);
+  outline-offset: 2px;
+}
+
+/* Версия для слабовидящих (сохраняется в localStorage через data-a11y="high-contrast") */
+html[data-a11y="high-contrast"] {
+  font-size: 118.75%;
+}
+
+html[data-a11y="high-contrast"] body {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  letter-spacing: 0.02em;
+  line-height: 1.65;
+}
+
+html[data-a11y="high-contrast"] header,
+html[data-a11y="high-contrast"] footer,
+html[data-a11y="high-contrast"] section,
+html[data-a11y="high-contrast"] article,
+html[data-a11y="high-contrast"] aside,
+html[data-a11y="high-contrast"] [data-surface] {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
+
+html[data-a11y="high-contrast"] p,
+html[data-a11y="high-contrast"] span,
+html[data-a11y="high-contrast"] dd,
+html[data-a11y="high-contrast"] dt,
+html[data-a11y="high-contrast"] li,
+html[data-a11y="high-contrast"] label {
+  color: #000000 !important;
+}
+
+html[data-a11y="high-contrast"] a {
+  color: #000000 !important;
+  text-decoration: underline !important;
+}
+
+html[data-a11y="high-contrast"] button,
+html[data-a11y="high-contrast"] [data-cta] {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #000000 !important;
+  text-decoration: none !important;
+}
+
+html[data-a11y="high-contrast"] button[aria-pressed="false"],
+html[data-a11y="high-contrast"] [data-secondary-btn] {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+}
+
+html[data-a11y="high-contrast"] button:disabled {
+  background-color: #f0f0f0 !important;
+  color: #000000 !important;
+  border: 2px dashed #000000 !important;
+}
+
+html[data-a11y="high-contrast"] input,
+html[data-a11y="high-contrast"] select {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+}
+
+html[data-a11y="high-contrast"] [data-badge] {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+}
+
+html[data-a11y="high-contrast"] img {
+  filter: grayscale(100%) contrast(125%);
+}
+
+html[data-a11y="high-contrast"] :focus-visible {
+  outline: 4px solid #000000 !important;
+  outline-offset: 3px;
+}

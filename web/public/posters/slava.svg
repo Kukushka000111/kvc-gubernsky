@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Афиша: сольный концерт Славы">
+  <rect width="600" height="800" fill="#2A1A2E"/>
+  <path d="M300 0 L520 800 H80Z" fill="#F7D9C4" opacity=".14"/>
+  <path d="M300 0 L420 800 H180Z" fill="#F7D9C4" opacity=".12"/>
+  <g transform="translate(300 420)">
+    <rect x="-6" y="-60" width="12" height="320" fill="#F7D9C4"/>
+    <rect x="-24" y="-120" width="48" height="80" rx="24" fill="#F7D9C4"/>
+    <g stroke="#2A1A2E" stroke-width="3"><path d="M-24 -100 H24 M-24 -85 H24 M-24 -70 H24"/></g>
+  </g>
+  <text x="300" y="200" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="150" font-weight="700" fill="#FFFFFF">СЛАВА</text>
+  <text x="300" y="250" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="24" letter-spacing="8" fill="#F7D9C4">СОЛЬНЫЙ КОНЦЕРТ</text>
+  <text x="300" y="760" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="22" fill="#F7D9C4">КВЦ «Губернский» · 12+</text>
+</svg>

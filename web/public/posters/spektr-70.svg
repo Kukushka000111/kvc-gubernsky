@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Афиша: концерт ансамбля бального танца Спектр-70">
+  <rect width="600" height="800" fill="#FFFFFF"/>
+  <g>
+    <rect x="0" y="0" width="86" height="480" fill="#C82829"/>
+    <rect x="86" y="0" width="86" height="480" fill="#E06A2C"/>
+    <rect x="172" y="0" width="86" height="480" fill="#F2C14E"/>
+    <rect x="258" y="0" width="86" height="480" fill="#3F8F5A"/>
+    <rect x="344" y="0" width="86" height="480" fill="#2E6DB4"/>
+    <rect x="430" y="0" width="86" height="480" fill="#1B365D"/>
+    <rect x="516" y="0" width="84" height="480" fill="#5B3C88"/>
+  </g>
+  <g transform="translate(300 300)" fill="#FFFFFF">
+    <circle cx="-30" cy="-120" r="22"/><circle cx="34" cy="-130" r="20"/>
+    <path d="M-50 -95 L-10 -95 L10 40 L-70 40Z"/>
+    <path d="M20 -108 L52 -108 L60 0 L90 120 L-20 120 L10 0Z"/>
+  </g>
+  <text x="48" y="600" font-family="Golos Text, Arial, sans-serif" font-size="96" font-weight="700" fill="#141414">Спектр-70</text>
+  <text x="48" y="656" font-family="Golos Text, Arial, sans-serif" font-size="28" fill="#5A5A5A">ансамбль бального танца</text>
+  <text x="48" y="740" font-family="Golos Text, Arial, sans-serif" font-size="22" letter-spacing="4" fill="#141414">КОЛЛЕКТИВ КВЦ «ГУБЕРНСКИЙ» · 0+</text>
+</svg>

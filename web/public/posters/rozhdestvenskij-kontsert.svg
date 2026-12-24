@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Афиша: Рождественский концерт симфонического оркестра">
+  <rect width="600" height="800" fill="#10233F"/>
+  <g stroke="#D9B44A" stroke-width="2" fill="none" opacity=".8">
+    <path d="M60 200 H540 M60 220 H540 M60 240 H540 M60 260 H540 M60 280 H540"/>
+  </g>
+  <g fill="#D9B44A">
+    <ellipse cx="140" cy="260" rx="14" ry="10"/><rect x="152" y="190" width="3" height="70"/>
+    <ellipse cx="230" cy="240" rx="14" ry="10"/><rect x="242" y="170" width="3" height="70"/>
+    <ellipse cx="320" cy="220" rx="14" ry="10"/><rect x="332" y="150" width="3" height="70"/>
+    <ellipse cx="410" cy="250" rx="14" ry="10"/><rect x="422" y="180" width="3" height="70"/>
+  </g>
+  <g transform="translate(300 450)" fill="none" stroke="#FFFFFF" stroke-width="4">
+    <path d="M0 -60 V60 M-52 -30 L52 30 M-52 30 L52 -30"/>
+    <circle r="12" fill="#FFFFFF"/>
+  </g>
+  <text x="300" y="610" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="56" font-weight="700" fill="#FFFFFF">Рождественский</text>
+  <text x="300" y="672" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="56" font-weight="700" fill="#FFFFFF">концерт</text>
+  <text x="300" y="730" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="22" fill="#D9B44A">Губернаторский симфонический оркестр · 6+</text>
+</svg>

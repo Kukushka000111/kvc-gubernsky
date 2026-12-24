@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Афиша: концерт ансамбля Песняры">
+  <rect width="600" height="800" fill="#FBFAF7"/>
+  <g fill="none" stroke="#C82829" stroke-width="3">
+    <path d="M60 60 H540 V740 H60Z"/>
+  </g>
+  <g fill="#C82829">
+    <path d="M300 150 l30 30 -30 30 -30 -30z"/>
+    <path d="M240 180 l20 20 -20 20 -20 -20z"/><path d="M360 180 l20 20 -20 20 -20 -20z"/>
+    <path d="M300 240 l14 14 -14 14 -14 -14z"/>
+    <rect x="120" y="300" width="360" height="6"/>
+    <rect x="120" y="318" width="360" height="2"/>
+  </g>
+  <g transform="translate(300 450)" fill="#141414">
+    <ellipse cx="0" cy="40" rx="70" ry="80"/>
+    <rect x="-8" y="-150" width="16" height="140"/>
+    <rect x="-22" y="-170" width="44" height="30" rx="6"/>
+    <circle cx="0" cy="40" r="22" fill="#FBFAF7"/>
+  </g>
+  <text x="300" y="650" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="82" font-weight="700" fill="#141414">Песняры</text>
+  <text x="300" y="700" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="24" fill="#5A5A5A">концерт ансамбля · 6+</text>
+</svg>

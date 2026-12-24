@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Афиша: концерт ансамбля эстрадного танца Шарм">
+  <rect width="600" height="800" fill="#C82829"/>
+  <circle cx="300" cy="330" r="230" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".5"/>
+  <circle cx="300" cy="330" r="170" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".5"/>
+  <g transform="translate(300 330) rotate(-12)" fill="#141414">
+    <circle cx="0" cy="-130" r="26"/>
+    <path d="M-20 -100 L24 -100 L40 -20 L120 -60 L126 -44 L36 10 L60 140 L34 144 L4 30 L-40 140 L-64 132 L-26 0 L-110 -30 L-104 -46 L-24 -30Z"/>
+  </g>
+  <text x="300" y="660" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="120" font-weight="700" fill="#FFFFFF">Шарм</text>
+  <text x="300" y="720" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-size="26" fill="#FFFFFF">ансамбль эстрадного танца · 6+</text>
+</svg>
