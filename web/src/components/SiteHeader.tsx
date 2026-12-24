@@ -8,7 +8,7 @@ const A11Y_STORAGE_KEY = 'kvc-a11y-mode';
 
 const NAV_ITEMS = [
   { href: '/', label: 'Афиша' },
-  { href: '/hall', label: 'Зал и техпаспорт' },
+  { href: '/hall', label: 'Зал и аренда' },
   { href: '/visitors', label: 'Посетителям' },
   { href: '/contacts', label: 'Контакты' },
 ] as const;
@@ -65,6 +65,7 @@ export function SiteHeader() {
         >
           <span
             aria-hidden="true"
+            data-logo-mark=""
             className="flex h-9 w-9 items-center justify-center rounded-md bg-[#141414] text-white font-bold text-xs tracking-wider"
           >
             КВЦ
@@ -107,7 +108,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2 sm:gap-3">
           <a
             href="tel:+74942552861"
-            className="hidden xl:inline-flex items-center min-h-[44px] px-1 text-sm font-medium text-[#141414] hover:text-[#C82829] transition-colors tabular-nums"
+            className="hidden xl:inline-flex items-center min-h-[44px] px-1 text-sm font-medium text-[#141414] hover:text-[#C82829] transition-colors tabular-nums whitespace-nowrap"
           >
             +7 (4942) 55-28-61
           </a>

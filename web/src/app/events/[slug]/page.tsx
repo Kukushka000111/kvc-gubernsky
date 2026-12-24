@@ -74,7 +74,7 @@ export default async function EventPage({ params }: EventPageProps) {
               href="/hall"
               className="inline-flex items-center min-h-[44px] font-medium text-[#C82829] hover:underline"
             >
-              Характеристики и техпаспорт зала →
+              Схема зала, техпаспорт и аренда →
             </Link>
           </div>
         </div>

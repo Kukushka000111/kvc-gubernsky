@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T16:40:26.491Z",
+  "generatedAt": "2026-12-24T16:53:47.425Z",
   "baseUrl": "http://localhost:3000",
   "server": {
     "reusedExisting": false,
@@ -15,13 +15,13 @@
       "file": "research/screenshots/proto/proto-home-desktop.png",
       "width": 1440,
       "height": 900,
-      "bytes": 106723
+      "bytes": 174410
     },
     {
       "file": "research/screenshots/proto/proto-afisha-grouped.png",
       "width": 1440,
       "height": 900,
-      "bytes": 115307,
+      "bytes": 114049,
       "checks": {
         "summary": {
           "top": 223,
@@ -39,7 +39,7 @@
         },
         "title": {
           "top": 431,
-          "bottom": 473,
+          "bottom": 472,
           "left": 109,
           "right": 374,
           "fullyVisible": true
@@ -50,7 +50,7 @@
       "file": "research/screenshots/proto/proto-filter-pushkin.png",
       "width": 1440,
       "height": 900,
-      "bytes": 139699,
+      "bytes": 138091,
       "checks": {
         "summary": {
           "top": 223,
@@ -73,7 +73,7 @@
       "file": "research/screenshots/proto/proto-event-detail.png",
       "width": 1440,
       "height": 900,
-      "bytes": 145930,
+      "bytes": 145577,
       "checks": {
         "showingsCount": 6,
         "allShowingsVisible": true,
@@ -97,7 +97,7 @@
       "file": "research/screenshots/proto/proto-ticket-modal.png",
       "width": 1440,
       "height": 900,
-      "bytes": 289181,
+      "bytes": 308656,
       "checks": {
         "modalTitle": "Переход к билетному оператору",
         "linkHref": "https://kostromakoncert.ru/shows/event/3702-Muzykalnaya-skazka-Zaklyatie-bolotnogo-tsarstva",
@@ -108,7 +108,7 @@
       "file": "research/screenshots/proto/proto-alt-date-error.png",
       "width": 1440,
       "height": 900,
-      "bytes": 132047,
+      "bytes": 128981,
       "checks": {
         "alertText": "Дата начала периода не может быть позже даты окончания",
         "dateFrom": "2027-02-10",
@@ -133,7 +133,7 @@
       "file": "research/screenshots/proto/proto-alt-empty.png",
       "width": 1440,
       "height": 900,
-      "bytes": 110549,
+      "bytes": 109081,
       "checks": {
         "query": "несуществующийконцерт",
         "emptyHeading": {
@@ -157,7 +157,7 @@
       "file": "research/screenshots/proto/proto-alt-soldout.png",
       "width": 1440,
       "height": 900,
-      "bytes": 128135,
+      "bytes": 127807,
       "checks": {
         "statusLabel": "Билеты раскуплены",
         "buttonLabel": "Мест нет",
@@ -182,7 +182,7 @@
       "file": "research/screenshots/proto/proto-a11y.png",
       "width": 1440,
       "height": 900,
-      "bytes": 104447,
+      "bytes": 161068,
       "checks": {
         "dataA11y": "high-contrast",
         "localStorage": "high-contrast",
@@ -194,7 +194,7 @@
       "file": "research/screenshots/proto/proto-mobile.png",
       "width": 390,
       "height": 844,
-      "bytes": 35005
+      "bytes": 63454
     }
   ],
   "api": {
@@ -417,7 +417,7 @@
       "file": "research/screenshots/proto/proto-mobile.png",
       "width": 390,
       "height": 844,
-      "bytes": 35005
+      "bytes": 63454
     }
   },
   "checks": [
@@ -489,7 +489,7 @@
     {
       "name": "Афиша: видны сводка и бейдж «6 сеансов» у «Заклятия болотного царства»",
       "passed": true,
-      "details": "summary={\"top\":223,\"bottom\":243,\"left\":92,\"right\":443,\"fullyVisible\":true}, badge={\"top\":381,\"bottom\":405,\"left\":103,\"right\":180,\"fullyVisible\":true}, title={\"top\":431,\"bottom\":473,\"left\":109,\"right\":374,\"fullyVisible\":true}"
+      "details": "summary={\"top\":223,\"bottom\":243,\"left\":92,\"right\":443,\"fullyVisible\":true}, badge={\"top\":381,\"bottom\":405,\"left\":103,\"right\":180,\"fullyVisible\":true}, title={\"top\":431,\"bottom\":472,\"left\":109,\"right\":374,\"fullyVisible\":true}"
     },
     {
       "name": "UC1: фильтр «Пушкинская карта» обновил сводку и карточки",

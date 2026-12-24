@@ -45,9 +45,12 @@ export default function VisitorsPage() {
   return (
     <div className="mx-auto max-w-[1320px] px-4 py-10 sm:px-6 lg:px-8 space-y-12">
       <header className="max-w-3xl space-y-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#5A5A5A]">
-          Информация для зрителей
-        </p>
+        <div className="flex items-center gap-2">
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#C82829]" />
+          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#5A5A5A]">
+            Информация для зрителей
+          </p>
+        </div>
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#141414]">
           Посетителям
         </h1>
@@ -68,7 +71,7 @@ export default function VisitorsPage() {
               key={href}
               href={href}
               data-secondary-btn=""
-              className="inline-flex items-center min-h-[44px] px-4 rounded-md border border-[#E5E5E0] bg-[#F7F7F5] text-sm font-medium text-[#141414] hover:border-[#141414]/40"
+              className="inline-flex items-center min-h-[44px] px-4 rounded-full border border-[#E5E5E0] bg-[#F4F4F1] text-sm font-medium text-[#141414] hover:border-[#141414]/40 hover:bg-white transition-colors"
             >
               {label}
             </a>
@@ -80,40 +83,68 @@ export default function VisitorsPage() {
       <section
         id="kassa"
         data-surface=""
-        className="scroll-mt-24 rounded-lg border border-[#E5E5E0] bg-[#F7F7F5] p-6 sm:p-8"
+        className="scroll-mt-24 rounded-2xl border border-[#E5E5E0] bg-[#F7F7F5] p-6 sm:p-8"
       >
-        <h2 className="text-2xl font-bold text-[#141414]">Режим работы кассы</h2>
-        <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-3 text-sm">
-          <div>
-            <p className="text-[#5A5A5A]">Часы работы</p>
-            <p className="mt-1 text-lg font-bold text-[#141414]">10:00–19:00</p>
+        <div className="flex items-center gap-2">
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#C82829]" />
+          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#5A5A5A]">
+            Билетная касса
+          </p>
+        </div>
+        <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#141414]">
+          Режим работы кассы
+        </h2>
+        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3 text-sm">
+          <div className="rounded-xl border border-[#E5E5E0] bg-white p-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#5A5A5A]">
+              Часы работы
+            </p>
+            <p className="mt-2 text-2xl font-bold text-[#141414] tabular-nums">10:00–19:00</p>
             <p className="mt-1 text-[#5A5A5A]">Перерыв с 14:00 до 15:00</p>
           </div>
-          <div>
-            <p className="text-[#5A5A5A]">Летний период (июнь–сентябрь)</p>
-            <p className="mt-1 text-[#141414]">
+          <div className="rounded-xl border border-[#E5E5E0] bg-white p-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#5A5A5A]">
+              Летний период (июнь–сентябрь)
+            </p>
+            <p className="mt-2 leading-relaxed text-[#141414]">
               График работы кассы рекомендуется уточнять по телефонам перед визитом.
             </p>
           </div>
-          <div>
-            <p className="text-[#5A5A5A]">Телефоны для справок</p>
-            <p className="mt-1">
-              <a href="tel:+74942552861" className="font-semibold text-[#141414] hover:text-[#C82829]">
+          <div className="rounded-xl border border-[#E5E5E0] bg-white p-5 space-y-1">
+            <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#5A5A5A]">
+              Телефоны для справок
+            </p>
+            <div>
+              <a
+                href="tel:+74942552861"
+                className="inline-flex items-center min-h-[44px] font-bold text-[#141414] hover:text-[#C82829] transition-colors tabular-nums"
+              >
                 +7 (4942) 55-28-61
               </a>
-            </p>
-            <p className="mt-1">
-              <a href="tel:+74942556362" className="font-semibold text-[#141414] hover:text-[#C82829]">
+            </div>
+            <div>
+              <a
+                href="tel:+74942556362"
+                className="inline-flex items-center min-h-[44px] font-bold text-[#141414] hover:text-[#C82829] transition-colors tabular-nums"
+              >
                 +7 (4942) 55-63-62
               </a>
-            </p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* FAQ */}
       <section id="faq" className="scroll-mt-24 space-y-4">
-        <h2 className="text-2xl font-bold text-[#141414]">Часто задаваемые вопросы</h2>
+        <div className="flex items-center gap-2">
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#C82829]" />
+          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#5A5A5A]">
+            Ответы на вопросы
+          </p>
+        </div>
+        <h2 className="text-2xl font-bold tracking-tight text-[#141414]">
+          Часто задаваемые вопросы
+        </h2>
         <FaqAccordion items={FAQ_ITEMS} />
       </section>
 
@@ -122,22 +153,47 @@ export default function VisitorsPage() {
         <section
           id="benefits"
           data-surface=""
-          className="scroll-mt-24 rounded-lg border border-[#E5E5E0] bg-white p-6 space-y-4"
+          className="scroll-mt-24 rounded-2xl border border-[#E5E5E0] bg-white p-6 sm:p-7 flex flex-col justify-between gap-5"
         >
-          <h2 className="text-2xl font-bold text-[#141414]">Льготное посещение</h2>
-          <ul className="space-y-3 text-sm text-[#141414] list-disc pl-5">
-            <li>
-              <strong>Участники СВО и члены их семей</strong> — право на бесплатное посещение
-              мероприятий учреждения при предъявлении подтверждающих документов.
-            </li>
-            <li>
-              <strong>Многодетные семьи</strong> — бесплатное посещение мероприятий в соответствии
-              с постановлением от 31.10.2022 № 538-а.
-            </li>
-          </ul>
-          <p className="text-sm text-[#5A5A5A]">
-            Уточнить наличие льготных билетов на конкретную дату можно по телефону{' '}
-            <a href="tel:+74942556362" className="font-medium text-[#141414] hover:text-[#C82829]">
+          <div className="space-y-4">
+            <div className="flex items-center gap-2">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#C82829]" />
+              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#5A5A5A]">
+                Социальные гарантии
+              </p>
+            </div>
+            <h2 className="text-2xl font-bold tracking-tight text-[#141414]">
+              Льготное посещение
+            </h2>
+            <ul className="space-y-3 text-sm leading-relaxed text-[#141414]">
+              <li className="flex gap-3">
+                <span
+                  aria-hidden="true"
+                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C82829]"
+                />
+                <span>
+                  <strong>Участники СВО и члены их семей</strong> — право на бесплатное посещение
+                  мероприятий учреждения при предъявлении подтверждающих документов.
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <span
+                  aria-hidden="true"
+                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C82829]"
+                />
+                <span>
+                  <strong>Многодетные семьи</strong> — бесплатное посещение мероприятий в
+                  соответствии с постановлением от 31.10.2022 № 538-а.
+                </span>
+              </li>
+            </ul>
+          </div>
+          <p className="text-sm text-[#5A5A5A] border-t border-[#E5E5E0] pt-4">
+            Уточнить наличие льготных билетов на конкретную дату:{' '}
+            <a
+              href="tel:+74942556362"
+              className="font-semibold text-[#141414] hover:text-[#C82829] tabular-nums"
+            >
               +7 (4942) 55-63-62
             </a>
             .
@@ -147,28 +203,33 @@ export default function VisitorsPage() {
         <section
           id="pushkin"
           data-surface=""
-          className="scroll-mt-24 rounded-lg border border-[#E5E5E0] bg-white p-6 space-y-4"
+          className="scroll-mt-24 rounded-2xl border border-[#1B365D]/20 bg-[#F4F7FB] p-6 sm:p-7 flex flex-col justify-between gap-5"
         >
-          <div className="flex items-center gap-2.5">
-            <h2 className="text-2xl font-bold text-[#141414]">Пушкинская карта</h2>
-            <span
-              data-badge=""
-              className="rounded bg-[#1B365D] px-2.5 py-1 text-xs font-semibold text-white"
-            >
-              14–22 года
-            </span>
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span
+                data-badge=""
+                className="rounded-full bg-[#1B365D] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-white"
+              >
+                Молодёжь 14–22 года
+              </span>
+            </div>
+            <h2 className="text-2xl font-bold tracking-tight text-[#141414]">Пушкинская карта</h2>
+            <p className="text-sm leading-relaxed text-[#5A5A5A]">
+              Мероприятия, участвующие в программе «Пушкинская карта», отмечены в афише специальным
+              значком. Оплата выполняется на сайте официального билетного оператора
+              «Кострома-Концерт».
+            </p>
           </div>
-          <p className="text-sm leading-relaxed text-[#5A5A5A]">
-            Мероприятия, участвующие в программе «Пушкинская карта», отмечены в афише специальным
-            значком. Оплата выполняется на сайте билетного оператора «Кострома-Концерт».
-          </p>
-          <Link
-            href="/?pushkinCard=true"
-            data-cta=""
-            className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-md bg-[#1B365D] text-white text-sm font-semibold hover:opacity-90"
-          >
-            Показать события по Пушкинской карте
-          </Link>
+          <div>
+            <Link
+              href="/?pushkinCard=true"
+              data-cta=""
+              className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-full bg-[#1B365D] text-white text-xs font-bold uppercase tracking-[0.07em] hover:opacity-90 transition-opacity"
+            >
+              Показать события по Пушкинской карте →
+            </Link>
+          </div>
         </section>
       </div>
 
@@ -176,13 +237,22 @@ export default function VisitorsPage() {
       <section
         id="accessibility"
         data-surface=""
-        className="scroll-mt-24 rounded-lg border border-[#E5E5E0] bg-[#F7F7F5] p-6 sm:p-8 space-y-4"
+        className="scroll-mt-24 rounded-2xl border border-[#E5E5E0] bg-[#F7F7F5] p-6 sm:p-8 space-y-5"
       >
-        <h2 className="text-2xl font-bold text-[#141414]">Доступная среда</h2>
-        <p className="text-sm text-[#5A5A5A]">
-          В здании КВЦ «Губернский» предусмотрены условия для комфортного посещения зрителями с
-          ограниченными возможностями здоровья:
-        </p>
+        <div className="space-y-2">
+          <div className="flex items-center gap-2">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#C82829]" />
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#5A5A5A]">
+              Безбарьерное пространство
+            </p>
+          </div>
+          <h2 className="text-2xl font-bold tracking-tight text-[#141414]">Доступная среда</h2>
+          <p className="text-sm text-[#5A5A5A]">
+            В здании КВЦ «Губернский» предусмотрены условия для комфортного посещения зрителями с
+            ограниченными возможностями здоровья:
+          </p>
+        </div>
+
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 text-sm text-[#141414]">
           {[
             'Пандусы на входе в здание и при входе в зрительный зал',
@@ -191,12 +261,15 @@ export default function VisitorsPage() {
             'Выделенные парковочные места для инвалидов',
             'Тактильный стенд с информацией шрифтом Брайля',
             'Предоставление кресла-коляски при необходимости',
-          ].map((item) => (
+          ].map((item, idx) => (
             <li
               key={item}
-              className="rounded-md border border-[#E5E5E0] bg-white p-4"
+              className="rounded-xl border border-[#E5E5E0] bg-white p-4 flex items-start gap-3"
             >
-              {item}
+              <span className="text-xs font-bold text-[#C82829] tabular-nums pt-0.5">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <span className="leading-snug">{item}</span>
             </li>
           ))}
         </ul>

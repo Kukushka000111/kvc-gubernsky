@@ -81,6 +81,9 @@ export function AfishaClient({
   const [heroPaused, setHeroPaused] = useState(false);
 
   const isFirstRender = useRef(true);
+  const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
+  const resultsRef = useRef<HTMLDivElement | null>(null);
 
   const goPrevSlide = useCallback(() => {
     if (slides.length <= 1) return;
@@ -136,14 +139,39 @@ export function AfishaClient({
       return;
     }
     const controller = new AbortController();
+    abortControllerRef.current = controller;
     const timer = setTimeout(() => {
       void fetchAfisha(filters, controller.signal);
     }, 180);
+    debounceTimerRef.current = timer;
     return () => {
       clearTimeout(timer);
       controller.abort();
     };
   }, [filters, fetchAfisha]);
+
+  const handleApplyAndScroll = useCallback(() => {
+    if (debounceTimerRef.current) {
+      clearTimeout(debounceTimerRef.current);
+      debounceTimerRef.current = null;
+    }
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+    }
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+    void fetchAfisha(filters, controller.signal);
+    resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [fetchAfisha, filters]);
+
+  const handleResetFilters = useCallback(() => {
+    if (debounceTimerRef.current) {
+      clearTimeout(debounceTimerRef.current);
+      debounceTimerRef.current = null;
+    }
+    setApiError(null);
+    setFilters(EMPTY_FILTERS);
+  }, []);
 
   const handleBuyClick = useCallback(async (showingId: string) => {
     setModalState({ status: 'loading' });
@@ -220,22 +248,22 @@ export function AfishaClient({
               key={currentHero.id}
               className="hero-slide-enter grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10"
             >
-              {/* Постер события */}
+              {/* Постер события (целиком без обрезки на сценической подложке) */}
               <div className="lg:col-span-6">
                 <Link
                   href={`/events/${currentHero.slug}`}
-                  className="group relative block aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#141414] shadow-[0_20px_48px_-24px_rgba(20,20,20,0.35)]"
+                  className="group relative flex h-[320px] sm:h-[380px] lg:h-[410px] w-full items-center justify-center overflow-hidden rounded-xl border border-[#141414]/10 bg-gradient-to-br from-[#1C1C20] via-[#141416] to-[#24242A] p-4 sm:p-5 shadow-[0_20px_48px_-24px_rgba(20,20,20,0.35)]"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={currentHero.posterUrl}
                     alt={currentHero.title}
-                    className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    className="h-full w-full object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
                   {currentHero.showingsCount > 1 && (
                     <span
                       data-badge=""
-                      className="absolute bottom-3 left-3 rounded-md bg-[#141414]/90 px-3 py-1 text-xs font-semibold tracking-wide text-white"
+                      className="absolute bottom-3 left-3 rounded-md bg-white/95 px-3 py-1 text-xs font-semibold tracking-wide text-[#141414] shadow-xs"
                     >
                       {pluralShowings(currentHero.showingsCount)}
                     </span>
@@ -282,14 +310,24 @@ export function AfishaClient({
                   </p>
 
                   <div className="mt-6 flex flex-wrap items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => handleBuyClick(currentHero.nextShowing.id)}
-                      data-cta=""
-                      className="inline-flex items-center justify-center min-h-[46px] px-7 rounded-lg bg-[#C82829] text-white text-xs font-bold uppercase tracking-[0.08em] hover:bg-[#A61E1F] transition-colors cursor-pointer"
-                    >
-                      Купить билет
-                    </button>
+                    {currentHero.hasAvailableShowings ? (
+                      <button
+                        type="button"
+                        onClick={() => handleBuyClick(currentHero.nextShowing.id)}
+                        data-cta=""
+                        className="inline-flex items-center justify-center min-h-[46px] px-7 rounded-lg bg-[#C82829] text-white text-xs font-bold uppercase tracking-[0.08em] hover:bg-[#A61E1F] transition-colors cursor-pointer"
+                      >
+                        Купить билет
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled
+                        className="inline-flex items-center justify-center min-h-[46px] px-7 rounded-lg border border-[#E5E5E0] bg-[#EAEAE6] text-xs font-bold uppercase tracking-[0.08em] text-[#5A5A5A] cursor-not-allowed"
+                      >
+                        Мест нет
+                      </button>
+                    )}
                     <Link
                       href={`/events/${currentHero.slug}`}
                       data-secondary-btn=""
@@ -545,11 +583,15 @@ export function AfishaClient({
 
               <button
                 type="button"
-                onClick={() => void fetchAfisha(filters)}
+                onClick={handleApplyAndScroll}
                 data-cta=""
-                className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#C82829] text-white text-sm font-semibold hover:bg-[#A61E1F] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#C82829] text-white text-sm font-semibold hover:bg-[#A61E1F] transition-colors cursor-pointer tabular-nums"
               >
-                Подобрать концерт
+                {loading
+                  ? 'Обновляем…'
+                  : apiError
+                    ? 'Проверить'
+                    : `Показать ${data.total}`}
               </button>
             </div>
 
@@ -617,7 +659,7 @@ export function AfishaClient({
               {hasActiveFilters && (
                 <button
                   type="button"
-                  onClick={() => setFilters(EMPTY_FILTERS)}
+                  onClick={handleResetFilters}
                   data-secondary-btn=""
                   className="ml-auto inline-flex items-center justify-center min-h-[44px] px-4 rounded-full border border-[#E5E5E0] bg-white text-xs font-semibold uppercase tracking-[0.06em] text-[#141414] hover:bg-[#E5E5E0]/50 transition-colors cursor-pointer"
                 >
@@ -632,6 +674,9 @@ export function AfishaClient({
             <p>{loading ? 'Обновляем афишу…' : data.summary.text}</p>
           </div>
         </div>
+
+        {/* Якорь начала сетки результатов для плавного скролла по кнопке «Показать N» */}
+        <div ref={resultsRef} className="scroll-mt-[190px]" />
 
         {/* Явное отображение серверной ошибки валидации (400) */}
         {apiError && (
@@ -672,7 +717,7 @@ export function AfishaClient({
               </p>
               <button
                 type="button"
-                onClick={() => setFilters(EMPTY_FILTERS)}
+                onClick={handleResetFilters}
                 data-cta=""
                 className="mt-5 inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-[#C82829] text-white text-xs font-bold uppercase tracking-[0.08em] hover:bg-[#A61E1F] transition-colors cursor-pointer"
               >

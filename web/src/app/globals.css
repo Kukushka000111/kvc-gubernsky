@@ -175,6 +175,11 @@ html[data-a11y="high-contrast"] [data-badge] {
   border: 2px solid #000000 !important;
 }
 
+html[data-a11y="high-contrast"] [data-logo-mark] {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
 html[data-a11y="high-contrast"] img {
   filter: grayscale(100%) contrast(125%);
 }

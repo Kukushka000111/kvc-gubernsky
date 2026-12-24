@@ -1,47 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { HallSpecsTabs } from '@/components/HallSpecsTabs';
 import { getMainHall } from '@/lib/events-repo';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Зал и технический паспорт',
+  title: 'Зал и аренда',
   description:
-    'Технические характеристики концертного зала КВЦ «Губернский» на 1116 мест (партер 759, балкон 357): параметры сцены, звуковое, световое и проекционное оборудование.',
+    'Схема зрительного зала, технические характеристики и условия аренды концертного зала КВЦ «Губернский» на 1116 мест (партер 759, балкон 357).',
 };
-
-const STAGE_SPECS = [
-  ['Зеркало сцены (ширина)', '16 м'],
-  ['Авансцена до пожарного занавеса', '2,5 м'],
-  ['Глубина сцены до арьера', '20 м'],
-  ['Глубина до экрана проекции', '15 м'],
-  ['Высота порталов', '7,5 м'],
-  ['Высота до колосников', '20 м'],
-  ['Механические штанкеты', '36 шт. (управление с пульта)'],
-  ['Одежда сцены', '2 комплекта: светлая и «чёрный кабинет» (4 плана кулис шириной 3 м, задний занавес из двух половин)'],
-  ['Планшет сцены', 'Оргалит'],
-] as const;
-
-const SOUND_SPECS = [
-  ['Акустическая система', 'Dynacord 5,2 кВт (Dynacord C 25,2 — 2 шт., Dynacord SUB 2,18 — 2 шт.)'],
-  ['Усилители', 'Dynacord LX-2200 — 1 шт., Dynacord LX-3000 — 1 шт.'],
-  ['Мониторная система', '2 линии по 2 кабинета JBL MRX 512 M, усилитель Crown XLS 2500'],
-  ['Микшерный пульт', 'Yamaha TF5'],
-  ['Мультикор', '24 XLR / 4 JACK'],
-  ['Радиомикрофоны', 'Shure BLX 24E/SM-58 — 3 шт.'],
-  ['Проводные микрофоны', 'Shure SM-58 (5 шт.), Invotone DM-300 PRO (5 шт.), Sennheiser E 945 (2 шт.), Sennheiser E 845 (1 шт.)'],
-  ['Конденсаторные микрофоны', 'CM-610 PRO — 8 шт.'],
-  ['Микрофонные стойки', '10 шт.'],
-] as const;
-
-const LIGHT_AND_VIDEO = [
-  ['Световой пульт', 'Maxim XXXL'],
-  ['Приборы PAR 64 (1 кВт)', '104 шт.'],
-  ['Следящая пушка', 'Pharus 1500 W — 1 шт. (за дополнительную оплату)'],
-  ['Экран обратной проекции', '6 × 9 м'],
-  ['Проектор', 'Panasonic 6000 Lumen (за дополнительную оплату)'],
-  ['Гримёрные комнаты', '7 шт. (стулья, стол, зеркало, вешала, мягкая мебель)'],
-] as const;
 
 export default async function HallPage() {
   const hall = await getMainHall();
@@ -53,138 +21,255 @@ export default async function HallPage() {
   return (
     <div className="mx-auto max-w-[1320px] px-4 py-10 sm:px-6 lg:px-8 space-y-12">
       <header className="max-w-3xl space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#5A5A5A]">
-          Площадка КВЦ «Губернский»
-        </p>
+        <div className="flex items-center gap-2">
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#C82829]" />
+          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#5A5A5A]">
+            Площадка КВЦ «Губернский»
+          </p>
+        </div>
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#141414]">
-          Технический паспорт и характеристики зала
+          Зал и аренда
         </h1>
         <p className="text-base text-[#5A5A5A]">
-          Сцена концертного зала приспособлена для концертов, спектаклей, балета, детских программ и
-          торжественных мероприятий.
+          Главная концертная площадка Костромской области на {capacityTotal} мест — для концертов,
+          спектаклей, балета, детских программ и торжественных мероприятий.
         </p>
       </header>
 
-      {/* Ключевые цифры */}
-      <section aria-label="Вместимость зала" className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      {/* Векторная схема зрительного зала + ключевые цифры */}
+      <section
+        aria-label="Схема и вместимость зрительного зала"
+        className="grid grid-cols-1 gap-6 lg:grid-cols-12"
+      >
         <div
           data-surface=""
-          className="rounded-lg border border-[#E5E5E0] bg-[#F7F7F5] p-6"
+          className="lg:col-span-8 rounded-2xl border border-[#E5E5E0] bg-[#F7F7F5] p-5 sm:p-7 flex flex-col justify-between gap-5"
         >
-          <p className="text-sm text-[#5A5A5A]">Общая вместимость</p>
-          <p className="mt-2 text-4xl font-bold text-[#141414]">{capacityTotal}</p>
-          <p className="mt-1 text-sm text-[#5A5A5A]">зрительских мест</p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-lg font-bold uppercase tracking-[0.02em] text-[#141414]">
+              Схема зрительного зала
+            </h2>
+            <span
+              data-badge=""
+              className="rounded-full border border-[#E5E5E0] bg-white px-3 py-1 text-xs font-semibold text-[#141414] tabular-nums"
+            >
+              Всего {capacityTotal} мест
+            </span>
+          </div>
+
+          <div className="w-full overflow-hidden rounded-xl border border-[#E5E5E0] bg-white p-4 sm:p-6">
+            <svg
+              viewBox="0 0 720 330"
+              role="img"
+              aria-label={`Схема зрительного зала: сцена 16 м, партер ${capacityParterre} мест, балкон ${capacityBalcony} мест, общая вместимость ${capacityTotal} мест`}
+              className="h-auto w-full"
+            >
+              {/* Сцена */}
+              <rect x="140" y="16" width="440" height="58" rx="8" fill="#141414" />
+              <rect x="140" y="68" width="440" height="6" rx="2" fill="#C82829" />
+              <text
+                x="360"
+                y="43"
+                textAnchor="middle"
+                fill="#FFFFFF"
+                fontSize="14"
+                fontWeight="700"
+                letterSpacing="2"
+              >
+                СЦЕНА · ЗЕРКАЛО 16 М
+              </text>
+              <text
+                x="360"
+                y="60"
+                textAnchor="middle"
+                fill="#D4D4D0"
+                fontSize="11"
+                fontWeight="500"
+              >
+                Глубина до арьера 20 м · авансцена 2,5 м
+              </text>
+
+              {/* Партер */}
+              <path
+                d="M110 96 H610 L654 214 Q360 236 66 214 Z"
+                fill="#F4F4F1"
+                stroke="#D6D6D0"
+                strokeWidth="1.5"
+              />
+              {/* Декоративные ряды партера */}
+              <g stroke="#E0E0DA" strokeWidth="1.5" fill="none">
+                <path d="M124 122 Q360 136 596 122" />
+                <path d="M112 146 Q360 162 608 146" />
+                <path d="M100 170 Q360 188 620 170" />
+                <path d="M88 194 Q360 214 632 194" />
+              </g>
+              <text
+                x="360"
+                y="156"
+                textAnchor="middle"
+                fill="#141414"
+                fontSize="16"
+                fontWeight="700"
+                letterSpacing="1.5"
+              >
+                ПАРТЕР
+              </text>
+              <text
+                x="360"
+                y="179"
+                textAnchor="middle"
+                fill="#5A5A5A"
+                fontSize="13"
+                fontWeight="600"
+              >
+                {capacityParterre} мест
+              </text>
+
+              {/* Балкон */}
+              <path
+                d="M78 242 Q360 264 642 242 L666 306 Q360 326 54 306 Z"
+                fill="#E8EEF5"
+                stroke="#1B365D"
+                strokeOpacity="0.35"
+                strokeWidth="1.5"
+              />
+              <text
+                x="360"
+                y="278"
+                textAnchor="middle"
+                fill="#1B365D"
+                fontSize="15"
+                fontWeight="700"
+                letterSpacing="1.5"
+              >
+                БАЛКОН
+              </text>
+              <text
+                x="360"
+                y="298"
+                textAnchor="middle"
+                fill="#1B365D"
+                fontSize="12"
+                fontWeight="600"
+              >
+                {capacityBalcony} мест
+              </text>
+            </svg>
+          </div>
+
+          {/* Легенда */}
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-[#5A5A5A]">
+            <span className="inline-flex items-center gap-2">
+              <span aria-hidden="true" className="h-3 w-3 rounded-xs bg-[#141414]" />
+              Сцена (16 × 20 м)
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="h-3 w-3 rounded-xs border border-[#D6D6D0] bg-[#F4F4F1]"
+              />
+              Партер ({capacityParterre} мест)
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="h-3 w-3 rounded-xs border border-[#1B365D]/40 bg-[#E8EEF5]"
+              />
+              Балкон ({capacityBalcony} мест)
+            </span>
+          </div>
         </div>
-        <div
-          data-surface=""
-          className="rounded-lg border border-[#E5E5E0] bg-[#F7F7F5] p-6"
-        >
-          <p className="text-sm text-[#5A5A5A]">Партер</p>
-          <p className="mt-2 text-4xl font-bold text-[#141414]">{capacityParterre}</p>
-          <p className="mt-1 text-sm text-[#5A5A5A]">мест в основном зале</p>
-        </div>
-        <div
-          data-surface=""
-          className="rounded-lg border border-[#E5E5E0] bg-[#F7F7F5] p-6"
-        >
-          <p className="text-sm text-[#5A5A5A]">Балкон</p>
-          <p className="mt-2 text-4xl font-bold text-[#141414]">{capacityBalcony}</p>
-          <p className="mt-1 text-sm text-[#5A5A5A]">мест на балконе</p>
+
+        {/* Цифры вместимости */}
+        <div className="lg:col-span-4 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
+          <div
+            data-surface=""
+            className="rounded-2xl border border-[#E5E5E0] bg-white p-6 flex flex-col justify-center"
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#5A5A5A]">
+              Общая вместимость
+            </p>
+            <p className="mt-2 text-4xl font-bold tracking-tight text-[#141414] tabular-nums">
+              {capacityTotal}
+            </p>
+            <p className="mt-1 text-sm text-[#5A5A5A]">зрительских мест в зале</p>
+          </div>
+
+          <div
+            data-surface=""
+            className="rounded-2xl border border-[#E5E5E0] bg-white p-6 flex flex-col justify-center"
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#5A5A5A]">
+              Партер
+            </p>
+            <p className="mt-2 text-4xl font-bold tracking-tight text-[#141414] tabular-nums">
+              {capacityParterre}
+            </p>
+            <p className="mt-1 text-sm text-[#5A5A5A]">мест на основном уровне</p>
+          </div>
+
+          <div
+            data-surface=""
+            className="rounded-2xl border border-[#E5E5E0] bg-white p-6 flex flex-col justify-center"
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#1B365D]">
+              Балкон
+            </p>
+            <p className="mt-2 text-4xl font-bold tracking-tight text-[#141414] tabular-nums">
+              {capacityBalcony}
+            </p>
+            <p className="mt-1 text-sm text-[#5A5A5A]">мест на верхнем ярусе</p>
+          </div>
         </div>
       </section>
 
-      {/* Таблицы техпаспорта */}
-      <div className="space-y-10">
-        <section aria-labelledby="stage-heading" className="space-y-4">
-          <h2 id="stage-heading" className="text-2xl font-bold text-[#141414]">
-            Параметры сцены
+      {/* Технический паспорт во вкладках */}
+      <section aria-labelledby="techpass-heading" className="space-y-4">
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+          <h2 id="techpass-heading" className="text-2xl font-bold tracking-tight text-[#141414]">
+            Технический паспорт площадки
           </h2>
-          <div className="overflow-x-auto rounded-lg border border-[#E5E5E0] bg-white">
-            <table className="w-full text-left text-sm">
-              <tbody className="divide-y divide-[#E5E5E0]">
-                {STAGE_SPECS.map(([label, value]) => (
-                  <tr key={label}>
-                    <th scope="row" className="w-2/5 px-5 py-3.5 font-medium text-[#5A5A5A]">
-                      {label}
-                    </th>
-                    <td className="px-5 py-3.5 text-[#141414]">{value}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
+          <p className="text-xs font-medium uppercase tracking-[0.06em] text-[#5A5A5A]">
+            Данные официального паспорта КВЦ «Губернский»
+          </p>
+        </div>
 
-        <section aria-labelledby="sound-heading" className="space-y-4">
-          <h2 id="sound-heading" className="text-2xl font-bold text-[#141414]">
-            Звуковое оборудование
-          </h2>
-          <div className="overflow-x-auto rounded-lg border border-[#E5E5E0] bg-white">
-            <table className="w-full text-left text-sm">
-              <tbody className="divide-y divide-[#E5E5E0]">
-                {SOUND_SPECS.map(([label, value]) => (
-                  <tr key={label}>
-                    <th scope="row" className="w-2/5 px-5 py-3.5 font-medium text-[#5A5A5A]">
-                      {label}
-                    </th>
-                    <td className="px-5 py-3.5 text-[#141414]">{value}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
+        <HallSpecsTabs />
+      </section>
 
-        <section aria-labelledby="light-heading" className="space-y-4">
-          <h2 id="light-heading" className="text-2xl font-bold text-[#141414]">
-            Свет, проекция и гримёрные
-          </h2>
-          <div className="overflow-x-auto rounded-lg border border-[#E5E5E0] bg-white">
-            <table className="w-full text-left text-sm">
-              <tbody className="divide-y divide-[#E5E5E0]">
-                {LIGHT_AND_VIDEO.map(([label, value]) => (
-                  <tr key={label}>
-                    <th scope="row" className="w-2/5 px-5 py-3.5 font-medium text-[#5A5A5A]">
-                      {label}
-                    </th>
-                    <td className="px-5 py-3.5 text-[#141414]">{value}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </div>
-
-      {/* Блок аренды (2-е полугодие) */}
+      {/* Контрастная редакционная карточка аренды */}
       <section
         aria-labelledby="rental-heading"
         data-surface=""
-        className="rounded-lg border border-[#E5E5E0] bg-[#F7F7F5] p-6 sm:p-8 space-y-4"
+        className="rounded-2xl border border-[#141414] bg-[#141414] p-6 sm:p-9 text-white space-y-6"
       >
-        <div className="flex flex-wrap items-center gap-2">
-          <h2 id="rental-heading" className="text-2xl font-bold text-[#141414]">
-            Аренда зала и проведение мероприятий
-          </h2>
+        <div className="flex flex-wrap items-center gap-3">
           <span
             data-badge=""
-            className="rounded border border-[#141414]/20 bg-white px-2.5 py-1 text-xs font-semibold text-[#141414]"
+            className="rounded-full bg-[#C82829] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.07em] text-white"
           >
             Онлайн-заявка — 2-е полугодие
           </span>
+          <span className="text-xs font-medium uppercase tracking-[0.06em] text-white/70">
+            Для организаторов и коллективов
+          </span>
         </div>
 
-        <p className="max-w-3xl text-sm leading-relaxed text-[#5A5A5A]">
-          Интерактивная форма онлайн-заявки на аренду зала с автоматической проверкой занятости дат
-          запланирована на второй этап модернизации сайта. Сейчас согласовать дату, технические
-          условия и выступление коллективов можно напрямую с заведующей сектором по организации и
-          проведению мероприятий.
-        </p>
+        <div className="max-w-3xl space-y-2.5">
+          <h2 id="rental-heading" className="text-2xl sm:text-3xl font-bold tracking-tight">
+            Аренда зала и проведение мероприятий
+          </h2>
+          <p className="text-sm sm:text-base leading-relaxed text-white/80">
+            Онлайн-форма бронирования зала с автоматической проверкой занятости дат запланирована на
+            2-е полугодие модернизации сайта. Сейчас согласовать дату, технические условия и
+            выступления коллективов можно напрямую с заведующей сектором по организации мероприятий.
+          </p>
+        </div>
 
-        <div className="rounded-md border border-[#E5E5E0] bg-white p-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="rounded-xl border border-white/15 bg-white/5 p-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="font-semibold text-[#141414]">Усольцева Наталья Николаевна</p>
-            <p className="text-sm text-[#5A5A5A]">
+            <p className="text-base font-bold text-white">Усольцева Наталья Николаевна</p>
+            <p className="mt-1 text-sm text-white/75">
               Заведующая сектором по организации и проведению мероприятий (выступления коллективов,
               заказ билетов)
             </p>
@@ -192,16 +277,16 @@ export default async function HallPage() {
           <a
             href="tel:+74942552452"
             data-cta=""
-            className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-md bg-[#C82829] text-white text-sm font-semibold hover:bg-[#A61E1F] shrink-0"
+            className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-full bg-[#C82829] text-white text-sm font-bold tracking-wide hover:bg-[#A61E1F] transition-colors shrink-0 tabular-nums"
           >
             +7 (4942) 55-24-52
           </a>
         </div>
 
-        <div className="pt-1">
+        <div className="flex flex-wrap items-center gap-4 pt-1 text-sm">
           <Link
             href="/contacts"
-            className="inline-flex items-center min-h-[44px] text-sm font-medium text-[#C82829] hover:underline"
+            className="inline-flex items-center min-h-[44px] font-semibold text-white/90 hover:text-white underline underline-offset-4"
           >
             Все контакты и режим работы учреждения →
           </Link>

@@ -29,17 +29,29 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         };
 
   const allItems = allResult.ok ? allResult.data.items : initialData.items;
+  const featuredFromDb = allItems.filter((item) => item.isFeatured);
   const preferredSlugs = [
     'shchelkunchik',
     'zaklyatie-bolotnogo-tsarstva',
     'sluzhebnyj-roman',
   ];
-  const featuredEvents = preferredSlugs
-    .map((slug) => allItems.find((item) => item.slug === slug))
-    .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
-  if (featuredEvents.length === 0 && allItems.length > 0) {
-    featuredEvents.push(...allItems.slice(0, 3));
+  const featuredEvents = [...featuredFromDb];
+  for (const slug of preferredSlugs) {
+    if (featuredEvents.length >= 3) break;
+    const found = allItems.find((item) => item.slug === slug);
+    if (found && !featuredEvents.some((item) => item.id === found.id)) {
+      featuredEvents.push(found);
+    }
+  }
+
+  if (featuredEvents.length < 3) {
+    for (const item of allItems) {
+      if (featuredEvents.length >= 3) break;
+      if (!featuredEvents.some((existing) => existing.id === item.id)) {
+        featuredEvents.push(item);
+      }
+    }
   }
 
   return (

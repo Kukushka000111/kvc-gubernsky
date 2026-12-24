@@ -31,7 +31,7 @@ export function SiteFooter() {
                   href="/hall"
                   className="inline-flex items-center min-h-[44px] py-1 hover:text-[#C82829]"
                 >
-                  Зал и технический паспорт
+                  Зал и аренда
                 </Link>
               </li>
               <li>
@@ -62,7 +62,10 @@ export function SiteFooter() {
               <p className="text-[#5A5A5A]">Автобусы: 1, 2, 8, 27, 57</p>
               <p>
                 Справки:{' '}
-                <a href="tel:+74942552861" className="font-medium hover:text-[#C82829]">
+                <a
+                  href="tel:+74942552861"
+                  className="inline-flex items-center min-h-[44px] font-medium hover:text-[#C82829]"
+                >
                   +7 (4942) 55-28-61
                 </a>
               </p>
