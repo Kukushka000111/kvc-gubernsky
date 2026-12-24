@@ -1,0 +1,13 @@
+{
+  "name": "kvc-gubernsky-audit-tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Playwright-скрипт для технического и визуального аудита сайтов-референсов",
+  "scripts": {
+    "audit": "node audit-sites.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}
