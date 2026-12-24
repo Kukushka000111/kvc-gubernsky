@@ -1,46 +1,41 @@
 flowchart TB
-    subgraph client["Браузер пользователя (Next.js App Router — клиентская часть)"]
-        C_HDR["SiteHeader\nнавигация и режим для слабовидящих\n[реализовано]"]
-        C_AF["AfishaClient + EventCardItem\nhero, поиск, фильтры, сетка\n[реализовано]"]
-        C_DET["EventShowingsClient + TicketModal\nкарточка события и переход к билетам\n[реализовано]"]
-        C_INFO["Информационные страницы\n/hall, /visitors, /contacts\n[реализовано]"]
-        C_RENT_UI["Форма заявки на аренду зала\n[запланировано — 2-е полугодие]"]:::planned
-        C_CMS_UI["Панель администратора CMS\nи раздел новостей\n[запланировано — 2-е полугодие]"]:::planned
+    subgraph client["Браузер пользователя — клиентская часть (Next.js App Router)"]
+        direction LR
+        C_UI["SiteHeader · AfishaClient<br/>EventCardItem · EventShowingsClient<br/>TicketModal · /hall · /visitors · /contacts"]
+        C_PLAN["Форма заявки на аренду зала<br/>CMS-админка и новости<br/>(2-е полугодие)"]:::planned
     end
 
-    subgraph server["Сервер Next.js 15 (Route Handlers + бизнес-логика)"]
-        S_API_EV["GET /api/events\nGET /api/events/[slug]\n[реализовано]"]
-        S_API_TK["GET /api/showings/[id]/ticket\n[реализовано]"]
-        S_REPO["events-repo.ts\nвыборка из БД\n[реализовано]"]
-        S_QUERY["event-query.ts\nвалидация, периоды МСК,\nгруппировка и сводка\n[реализовано]"]
-        S_GUARD["ticket-guard.ts\nстатус сеанса и белый\nсписок доменов\n[реализовано]"]
-        S_RENT_API["API аренды зала\nпроверка занятости дат\n[запланировано — 2-е полугодие]"]:::planned
-        S_CMS_API["API управления контентом\nи авторизация\n[запланировано — 2-е полугодие]"]:::planned
+    subgraph server_api["Сервер Next.js 15 — Route Handlers"]
+        direction LR
+        S_API_EV["GET /api/events<br/>GET /api/events/[slug]"]
+        S_API_TK["GET /api/showings/[id]/ticket"]
+        S_PLAN_API["API аренды зала, CMS<br/>и авторизация<br/>(2-е полугодие)"]:::planned
     end
 
-    subgraph storage["Хранилище данных"]
-        DB["SQLite + Prisma 6 ORM\n(в продакшне — PostgreSQL)\n[реализовано]"]
+    subgraph server_logic["Сервер Next.js 15 — бизнес-логика"]
+        direction LR
+        S_REPO["events-repo.ts<br/>выборка из БД"]
+        S_QUERY["event-query.ts<br/>валидация, периоды МСК,<br/>группировка и сводка"]
+        S_GUARD["ticket-guard.ts<br/>статус сеанса и<br/>белый список доменов"]
     end
 
-    subgraph external["Внешние системы и инфраструктура"]
-        EXT_TK["Билетный оператор\n«Кострома-Концерт»\n(kostromakoncert.ru)\n[внешний переход]"]:::external
-        EXT_DEP["Российский хостинг\nDocker + Nginx + HTTPS\n[запланировано — 2-е полугодие]"]:::planned
+    subgraph storage["Хранилище и внешние системы"]
+        direction LR
+        DB["SQLite + Prisma 6 ORM<br/>(в продакшне — PostgreSQL)"]
+        EXT_TK["Билетный оператор<br/>«Кострома-Концерт»<br/>(kostromakoncert.ru)"]:::external
+        EXT_DEP["Российский хостинг<br/>Docker + Nginx + HTTPS<br/>(2-е полугодие)"]:::planned
     end
 
-    C_AF --> S_API_EV
-    C_DET --> S_API_EV
-    C_DET --> S_API_TK
+    C_UI --> S_API_EV
+    C_UI --> S_API_TK
+    C_PLAN -.-> S_PLAN_API
     S_API_EV --> S_REPO
-    S_REPO --> S_QUERY
-    S_REPO --> DB
-    S_API_TK --> S_REPO
+    S_API_EV --> S_QUERY
     S_API_TK --> S_GUARD
-    C_DET -.->|проверенный HTTPS-переход| EXT_TK
-    C_RENT_UI -.-> S_RENT_API
-    S_RENT_API -.-> DB
-    C_CMS_UI -.-> S_CMS_API
-    S_CMS_API -.-> DB
-    server -.-> EXT_DEP
+    S_REPO --> DB
+    S_GUARD -.->|проверенный HTTPS-переход| EXT_TK
+    S_PLAN_API -.->|развёртывание| EXT_DEP
+    S_PLAN_API -.-> DB
 
-    classDef planned fill:#f3f4f6,stroke:#6b7280,stroke-dasharray: 5 5,color:#374151;
-    classDef external fill:#fef2f2,stroke:#c82829,color:#141414;
+    classDef planned fill:#f3f3f3,stroke:#111111,stroke-dasharray: 5 5,color:#111111;
+    classDef external fill:#ffffff,stroke:#111111,stroke-width:1.5px,color:#111111;

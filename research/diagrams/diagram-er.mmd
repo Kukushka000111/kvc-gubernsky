@@ -43,10 +43,10 @@ erDiagram
         string contactPhone
         string contactEmail
         int guestsCount
-        string status "запланировано на 2-е полугодие"
+        string status "new | approved | rejected"
     }
 
     HALL ||--o{ EVENT : "проводится в"
     CATEGORY ||--o{ EVENT : "классифицирует"
     EVENT ||--o{ SHOWING : "имеет сеансы (1:N)"
-    HALL ||--o{ RENTAL_REQUEST : "арендуется (план)"
+    HALL ||--o{ RENTAL_REQUEST : "арендуется (2-е полугодие, план)"

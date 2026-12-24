@@ -1,10 +1,10 @@
 sequenceDiagram
     actor User as Посетитель
-    participant UI as AfishaClient / EventShowingsClient
-    participant ApiEv as GET /api/events
+    participant UI as AfishaClient /<br/>EventShowingsClient
+    participant ApiEv as GET<br/>/api/events
     participant Query as event-query.ts
-    participant DB as Prisma / SQLite
-    participant ApiTk as GET /api/showings/[id]/ticket
+    participant DB as Prisma /<br/>SQLite
+    participant ApiTk as GET<br/>/api/showings/[id]/ticket
     participant Guard as ticket-guard.ts
     participant Op as Кострома-Концерт
 
