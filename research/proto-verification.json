@@ -1,0 +1,590 @@
+{
+  "generatedAt": "2026-12-24T16:04:03.600Z",
+  "baseUrl": "http://localhost:3000",
+  "server": {
+    "reusedExisting": true,
+    "mode": "existing",
+    "command": null
+  },
+  "browser": {
+    "executablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "version": "159.0.8154.113"
+  },
+  "screenshots": [
+    {
+      "file": "research/screenshots/proto/proto-home-desktop.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 85040
+    },
+    {
+      "file": "research/screenshots/proto/proto-afisha-grouped.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 103792,
+      "checks": {
+        "summary": {
+          "top": 110,
+          "bottom": 130,
+          "left": 92,
+          "right": 443,
+          "fullyVisible": true
+        },
+        "badge": {
+          "top": 645,
+          "bottom": 669,
+          "left": 105,
+          "right": 184,
+          "fullyVisible": true
+        },
+        "title": {
+          "top": 725,
+          "bottom": 750,
+          "left": 113,
+          "right": 474,
+          "fullyVisible": true
+        }
+      }
+    },
+    {
+      "file": "research/screenshots/proto/proto-filter-pushkin.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 105282,
+      "checks": {
+        "summary": {
+          "top": 110,
+          "bottom": 130,
+          "left": 92,
+          "right": 438,
+          "fullyVisible": true
+        },
+        "firstCard": {
+          "top": 146,
+          "bottom": 860,
+          "left": 92,
+          "right": 495,
+          "fullyVisible": true
+        },
+        "cardsCount": 4
+      }
+    },
+    {
+      "file": "research/screenshots/proto/proto-event-detail.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 140196,
+      "checks": {
+        "showingsCount": 6,
+        "allShowingsVisible": true,
+        "h1": {
+          "top": 96,
+          "bottom": 136,
+          "left": 524,
+          "right": 1348,
+          "fullyVisible": true
+        },
+        "lastShowing": {
+          "top": 796,
+          "bottom": 884,
+          "left": 525,
+          "right": 1347,
+          "fullyVisible": true
+        }
+      }
+    },
+    {
+      "file": "research/screenshots/proto/proto-ticket-modal.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 138626,
+      "checks": {
+        "modalTitle": "Переход к билетному оператору",
+        "linkHref": "https://kostromakoncert.ru/shows/event/3702-Muzykalnaya-skazka-Zaklyatie-bolotnogo-tsarstva",
+        "ticketShowingId": "zaklyatie-1"
+      }
+    },
+    {
+      "file": "research/screenshots/proto/proto-alt-date-error.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 121786,
+      "checks": {
+        "alertText": "Дата начала периода не может быть позже даты окончания",
+        "dateFrom": "2027-02-10",
+        "dateTo": "2027-02-01",
+        "alert": {
+          "top": 344,
+          "bottom": 394,
+          "left": 92,
+          "right": 1348,
+          "fullyVisible": true
+        },
+        "panel": {
+          "top": 158,
+          "bottom": 324,
+          "left": 92,
+          "right": 1348,
+          "fullyVisible": true
+        }
+      }
+    },
+    {
+      "file": "research/screenshots/proto/proto-alt-empty.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 77823,
+      "checks": {
+        "query": "несуществующийконцерт",
+        "emptyHeading": {
+          "top": 355,
+          "bottom": 383,
+          "left": 125,
+          "right": 1315,
+          "fullyVisible": true
+        },
+        "fallbackHeading": {
+          "top": 540,
+          "bottom": 572,
+          "left": 92,
+          "right": 1348,
+          "fullyVisible": true
+        },
+        "fallbackCards": 3
+      }
+    },
+    {
+      "file": "research/screenshots/proto/proto-alt-soldout.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 126302,
+      "checks": {
+        "statusLabel": "Билеты раскуплены",
+        "buttonLabel": "Мест нет",
+        "buttonDisabled": true,
+        "badge": {
+          "top": 464,
+          "bottom": 486,
+          "left": 709,
+          "right": 851,
+          "fullyVisible": true
+        },
+        "button": {
+          "top": 475,
+          "bottom": 519,
+          "left": 1215,
+          "right": 1327,
+          "fullyVisible": true
+        }
+      }
+    },
+    {
+      "file": "research/screenshots/proto/proto-a11y.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 88683,
+      "checks": {
+        "dataA11y": "high-contrast",
+        "localStorage": "high-contrast",
+        "fontSizeBefore": "16px",
+        "fontSizeAfter": "19px"
+      }
+    },
+    {
+      "file": "research/screenshots/proto/proto-mobile.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 37011
+    }
+  ],
+  "api": {
+    "events": {
+      "request": "GET /api/events",
+      "status": 200,
+      "total": 11,
+      "counters": {
+        "today": 0,
+        "tomorrow": 2,
+        "weekend": 3,
+        "total": 11
+      },
+      "summary": {
+        "total": 11,
+        "pushkinCard": 4,
+        "text": "Найдено 11 мероприятий · по Пушкинской карте: 4"
+      },
+      "itemsCount": 11
+    },
+    "eventsPushkin": {
+      "request": "GET /api/events?pushkinCard=true",
+      "status": 200,
+      "total": 4,
+      "counters": {
+        "today": 0,
+        "tomorrow": 2,
+        "weekend": 3,
+        "total": 11
+      },
+      "summary": {
+        "total": 4,
+        "pushkinCard": 4,
+        "text": "Найдено 4 мероприятия · по Пушкинской карте: 4"
+      },
+      "items": [
+        {
+          "slug": "sluzhebnyj-roman",
+          "title": "Служебный роман",
+          "pushkinCard": true
+        },
+        {
+          "slug": "rozhdestvenskij-kontsert",
+          "title": "Рождественский концерт",
+          "pushkinCard": true
+        },
+        {
+          "slug": "shchelkunchik",
+          "title": "Щелкунчик",
+          "pushkinCard": true
+        },
+        {
+          "slug": "spektr-70",
+          "title": "Спектр-70",
+          "pushkinCard": true
+        }
+      ]
+    },
+    "eventsDateOrderError": {
+      "request": "GET /api/events?dateFrom=2027-02-10&dateTo=2027-02-01",
+      "status": 400,
+      "body": {
+        "error": "Дата начала периода не может быть позже даты окончания",
+        "field": "dateFrom"
+      },
+      "expectedBody": {
+        "error": "Дата начала периода не может быть позже даты окончания",
+        "field": "dateFrom"
+      }
+    },
+    "eventsNegativePriceError": {
+      "request": "GET /api/events?maxPrice=-500",
+      "status": 400,
+      "body": {
+        "error": "Максимальная цена должна быть положительным числом",
+        "field": "maxPrice"
+      },
+      "expectedBody": {
+        "error": "Максимальная цена должна быть положительным числом",
+        "field": "maxPrice"
+      }
+    },
+    "eventsEmptySearch": {
+      "request": "GET /api/events?q=несуществующийконцерт",
+      "status": 200,
+      "total": 0,
+      "summary": {
+        "total": 0,
+        "pushkinCard": 0,
+        "text": "Найдено 0 мероприятий"
+      },
+      "fallbackItemsCount": 3,
+      "fallbackTitles": [
+        "Заклятие болотного царства",
+        "Песняры",
+        "Танцуем в Новый год!"
+      ]
+    },
+    "ticketSoldout": {
+      "request": "GET /api/showings/showing-soldout-demo/ticket",
+      "status": 409,
+      "body": {
+        "ok": false,
+        "code": "SOLD_OUT",
+        "status": 409,
+        "message": "Билеты на этот сеанс раскуплены. Выберите другую дату."
+      },
+      "expectedBody": {
+        "ok": false,
+        "code": "SOLD_OUT",
+        "status": 409,
+        "message": "Билеты на этот сеанс раскуплены. Выберите другую дату."
+      }
+    },
+    "ticketArchived": {
+      "request": "GET /api/showings/showing-archived-demo/ticket",
+      "status": 409,
+      "body": {
+        "ok": false,
+        "code": "ARCHIVED",
+        "status": 409,
+        "message": "Сеанс уже прошёл, продажа билетов закрыта."
+      },
+      "expectedBody": {
+        "ok": false,
+        "code": "ARCHIVED",
+        "status": 409,
+        "message": "Сеанс уже прошёл, продажа билетов закрыта."
+      }
+    },
+    "ticketActive": {
+      "request": "GET /api/showings/zaklyatie-1/ticket",
+      "status": 200,
+      "body": {
+        "ok": true,
+        "operator": "Кострома-Концерт",
+        "ticketUrl": "https://kostromakoncert.ru/shows/event/3702-Muzykalnaya-skazka-Zaklyatie-bolotnogo-tsarstva",
+        "showing": {
+          "id": "zaklyatie-1",
+          "startsAt": "2026-12-25T08:00:00.000Z",
+          "priceMinRub": 500,
+          "priceMaxRub": 500,
+          "eventTitle": "Заклятие болотного царства"
+        }
+      },
+      "passed": true
+    }
+  },
+  "e2e": {
+    "errorTracking": {
+      "pageErrors": [],
+      "consoleErrors": [],
+      "dialogs": [],
+      "expectedNetworkConsoleMessages": [
+        {
+          "scenario": "desktop",
+          "url": "http://localhost:3000/",
+          "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+          "location": {
+            "url": "http://localhost:3000/api/events?dateFrom=2027-02-10&dateTo=2027-02-01",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ]
+    },
+    "mobileHorizontalScroll": [
+      {
+        "route": "/",
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "hasHorizontalScroll": false
+      },
+      {
+        "route": "/events/zaklyatie-bolotnogo-tsarstva",
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "hasHorizontalScroll": false
+      },
+      {
+        "route": "/events/sinij-traktor-spasyot-novyj-god",
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "hasHorizontalScroll": false
+      },
+      {
+        "route": "/hall",
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "hasHorizontalScroll": false
+      },
+      {
+        "route": "/visitors",
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "hasHorizontalScroll": false
+      },
+      {
+        "route": "/contacts",
+        "viewportWidth": 390,
+        "viewportHeight": 844,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "hasHorizontalScroll": false
+      }
+    ],
+    "mobileScreenshot": {
+      "file": "research/screenshots/proto/proto-mobile.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 37011
+    }
+  },
+  "checks": [
+    {
+      "name": "GET /api/events — статус 200",
+      "passed": true,
+      "details": "status=200"
+    },
+    {
+      "name": "GET /api/events — total совпадает с числом items",
+      "passed": true,
+      "details": "total=11"
+    },
+    {
+      "name": "GET /api/events — counters содержит today/tomorrow/weekend/total",
+      "passed": true,
+      "details": "{\"today\":0,\"tomorrow\":2,\"weekend\":3,\"total\":11}"
+    },
+    {
+      "name": "GET /api/events — summary.text сформирован",
+      "passed": true,
+      "details": "Найдено 11 мероприятий · по Пушкинской карте: 4"
+    },
+    {
+      "name": "GET /api/events?pushkinCard=true — статус 200 и все мероприятия по Пушкинской карте",
+      "passed": true,
+      "details": "total=4, summary=\"Найдено 4 мероприятия · по Пушкинской карте: 4\""
+    },
+    {
+      "name": "Отклонение А1: dateFrom > dateTo — HTTP 400 и точный JSON",
+      "passed": true,
+      "details": "status=400, body={\"error\":\"Дата начала периода не может быть позже даты окончания\",\"field\":\"dateFrom\"}"
+    },
+    {
+      "name": "GET /api/events?maxPrice=-500 — HTTP 400 и точный JSON",
+      "passed": true,
+      "details": "status=400, body={\"error\":\"Максимальная цена должна быть положительным числом\",\"field\":\"maxPrice\"}"
+    },
+    {
+      "name": "Отклонение А2: q=несуществующийконцерт — total 0 и 3 fallbackItems",
+      "passed": true,
+      "details": "total=0, fallbackItems=3"
+    },
+    {
+      "name": "Отклонение А3: showing-soldout-demo — HTTP 409 и точный JSON",
+      "passed": true,
+      "details": "status=409, body={\"ok\":false,\"code\":\"SOLD_OUT\",\"status\":409,\"message\":\"Билеты на этот сеанс раскуплены. Выберите другую дату.\"}"
+    },
+    {
+      "name": "Отклонение А3: showing-archived-demo — HTTP 409 и точный JSON",
+      "passed": true,
+      "details": "status=409, body={\"ok\":false,\"code\":\"ARCHIVED\",\"status\":409,\"message\":\"Сеанс уже прошёл, продажа билетов закрыта.\"}"
+    },
+    {
+      "name": "Основной ход: активный сеанс zaklyatie-1 — HTTP 200 и точный JSON с https://kostromakoncert.ru",
+      "passed": true,
+      "details": "status=200, operator=\"Кострома-Концерт\", ticketUrl=https://kostromakoncert.ru/shows/event/3702-Muzykalnaya-skazka-Zaklyatie-bolotnogo-tsarstva"
+    },
+    {
+      "name": "Главная: ровно один h1",
+      "passed": true,
+      "details": "h1=1"
+    },
+    {
+      "name": "Афиша: видны сводка и бейдж «6 сеансов» у «Заклятия болотного царства»",
+      "passed": true,
+      "details": "summary={\"top\":110,\"bottom\":130,\"left\":92,\"right\":443,\"fullyVisible\":true}, badge={\"top\":645,\"bottom\":669,\"left\":105,\"right\":184,\"fullyVisible\":true}, title={\"top\":725,\"bottom\":750,\"left\":113,\"right\":474,\"fullyVisible\":true}"
+    },
+    {
+      "name": "UC1: фильтр «Пушкинская карта» обновил сводку и карточки",
+      "passed": true,
+      "details": "status=200, cards=4, summary=\"Найдено 4 мероприятия · по Пушкинской карте: 4\""
+    },
+    {
+      "name": "Карточка события /events/zaklyatie-bolotnogo-tsarstva — 6 сеансов",
+      "passed": true,
+      "details": "showings=6"
+    },
+    {
+      "name": "Карточка события: все 6 сеансов видны на скриншоте 1440×900",
+      "passed": true,
+      "details": "scrollY=118, h1={\"top\":96,\"bottom\":136,\"left\":524,\"right\":1348,\"fullyVisible\":true}, last={\"top\":796,\"bottom\":884,\"left\":525,\"right\":1347,\"fullyVisible\":true}"
+    },
+    {
+      "name": "Модальное окно TicketModal: переход на «Кострома-Концерт» через HTTPS",
+      "passed": true,
+      "details": "href=https://kostromakoncert.ru/shows/event/3702-Muzykalnaya-skazka-Zaklyatie-bolotnogo-tsarstva, ticketShowingId=zaklyatie-1"
+    },
+    {
+      "name": "Отклонение А1 в UI: показано сообщение «Дата начала периода не может быть позже даты окончания», поля сохранены",
+      "passed": true,
+      "details": "status=400, alert=\"Дата начала периода не может быть позже даты окончания\", dateFrom=2027-02-10, dateTo=2027-02-01"
+    },
+    {
+      "name": "Отклонение А2 в UI: пустое состояние и 3 ближайших мероприятия из fallbackItems",
+      "passed": true,
+      "details": "status=200, fallbackCards=3, empty={\"top\":355,\"bottom\":383,\"left\":125,\"right\":1315,\"fullyVisible\":true}, fallbackHeading={\"top\":540,\"bottom\":572,\"left\":92,\"right\":1348,\"fullyVisible\":true}"
+    },
+    {
+      "name": "Отклонение А3 в UI: статус «Билеты раскуплены» и заблокированная кнопка «Мест нет»",
+      "passed": true,
+      "details": "disabled=true, badge={\"top\":464,\"bottom\":486,\"left\":709,\"right\":851,\"fullyVisible\":true}, button={\"top\":475,\"bottom\":519,\"left\":1215,\"right\":1327,\"fullyVisible\":true}"
+    },
+    {
+      "name": "Режим для слабовидящих: data-a11y=\"high-contrast\", localStorage и увеличенный шрифт",
+      "passed": true,
+      "details": "fontSize 16px → 19px, localStorage=high-contrast"
+    },
+    {
+      "name": "Мобильная версия 390×844: главная без горизонтального скролла",
+      "passed": true,
+      "details": "scrollWidth=390, innerWidth=390"
+    },
+    {
+      "name": "Мобильная версия: h1 главной страницы виден",
+      "passed": true
+    },
+    {
+      "name": "Мобильная версия 390×844: /events/zaklyatie-bolotnogo-tsarstva без горизонтального скролла",
+      "passed": true,
+      "details": "scrollWidth=390, innerWidth=390"
+    },
+    {
+      "name": "Мобильная версия 390×844: /events/sinij-traktor-spasyot-novyj-god без горизонтального скролла",
+      "passed": true,
+      "details": "scrollWidth=390, innerWidth=390"
+    },
+    {
+      "name": "Мобильная версия 390×844: /hall без горизонтального скролла",
+      "passed": true,
+      "details": "scrollWidth=390, innerWidth=390"
+    },
+    {
+      "name": "Мобильная версия 390×844: /visitors без горизонтального скролла",
+      "passed": true,
+      "details": "scrollWidth=390, innerWidth=390"
+    },
+    {
+      "name": "Мобильная версия 390×844: /contacts без горизонтального скролла",
+      "passed": true,
+      "details": "scrollWidth=390, innerWidth=390"
+    },
+    {
+      "name": "Все 10 скриншотов созданы с ожидаемыми размерами и ненулевым размером файла",
+      "passed": true,
+      "details": "screenshots=10"
+    },
+    {
+      "name": "0 ошибок pageerror на всех проходах",
+      "passed": true,
+      "details": "pageErrors=0"
+    },
+    {
+      "name": "0 ошибок console.error на всех проходах",
+      "passed": true,
+      "details": "consoleErrors=0, expectedNetwork400=1"
+    },
+    {
+      "name": "window.alert / confirm / prompt не вызывались (только модальное окно)",
+      "passed": true,
+      "details": "dialogs=0"
+    },
+    {
+      "name": "Проверка отсутствия горизонтального скролла на 390px (все проверенные маршруты)",
+      "passed": true,
+      "details": "/: 390/390, /events/zaklyatie-bolotnogo-tsarstva: 390/390, /events/sinij-traktor-spasyot-novyj-god: 390/390, /hall: 390/390, /visitors: 390/390, /contacts: 390/390"
+    }
+  ],
+  "result": "passed"
+}

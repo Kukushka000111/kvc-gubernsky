@@ -1,0 +1,52 @@
+erDiagram
+    HALL {
+        string id PK
+        string name
+        int capacityTotal
+        int capacityParterre
+        int capacityBalcony
+        float stageWidthM
+        float stageDepthM
+        string description
+    }
+    CATEGORY {
+        string id PK
+        string slug UK
+        string name
+    }
+    EVENT {
+        string id PK
+        string slug UK
+        string title
+        string subtitle
+        string ageRating
+        boolean pushkinCard
+        string posterUrl
+        boolean isFeatured
+        string categoryId FK
+        string hallId FK
+    }
+    SHOWING {
+        string id PK
+        string eventId FK
+        datetime startsAt
+        int priceMinRub
+        int priceMaxRub
+        string status "on_sale | sold_out | archived"
+        string ticketUrl
+    }
+    RENTAL_REQUEST {
+        string id PK
+        string hallId FK
+        datetime eventDate
+        string orgName
+        string contactPhone
+        string contactEmail
+        int guestsCount
+        string status "запланировано на 2-е полугодие"
+    }
+
+    HALL ||--o{ EVENT : "проводится в"
+    CATEGORY ||--o{ EVENT : "классифицирует"
+    EVENT ||--o{ SHOWING : "имеет сеансы (1:N)"
+    HALL ||--o{ RENTAL_REQUEST : "арендуется (план)"

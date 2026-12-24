@@ -1,0 +1,51 @@
+sequenceDiagram
+    actor User as Посетитель
+    participant UI as AfishaClient / EventShowingsClient
+    participant ApiEv as GET /api/events
+    participant Query as event-query.ts
+    participant DB as Prisma / SQLite
+    participant ApiTk as GET /api/showings/[id]/ticket
+    participant Guard as ticket-guard.ts
+    participant Op as Кострома-Концерт
+
+    User->>UI: Вводит фильтры (дата, жанр, цена, Пушкинская карта)
+    UI->>ApiEv: GET /api/events?dateFrom=...&dateTo=...
+    ApiEv->>Query: parseEventFilters(searchParams)
+
+    alt Отклонение А1: dateFrom > dateTo или maxPrice < 0
+        Query-->>ApiEv: { ok: false, status: 400, error, field }
+        ApiEv-->>UI: HTTP 400 JSON { error, field }
+        UI-->>User: Сообщение об ошибке без сброса введённых полей
+    else Корректные параметры
+        Query-->>ApiEv: { ok: true, filters }
+        ApiEv->>DB: Загрузить мероприятия и сеансы
+        DB-->>ApiEv: EventRecord[]
+        ApiEv->>Query: queryEvents(events, filters, now)
+        Note over Query: Группировка сеансов в карточки,<br/>счётчики МСК, сводка summary
+        alt Отклонение А2: совпадений нет (items.length = 0)
+            Query-->>ApiEv: { items: [], fallbackItems: [3 ближайших], summary }
+            ApiEv-->>UI: HTTP 200 JSON с fallbackItems
+            UI-->>User: Пустое состояние + блок «Ближайшие мероприятия»
+        else Основной ход: события найдены
+            Query-->>ApiEv: { items, counters, summary }
+            ApiEv-->>UI: HTTP 200 JSON
+            UI-->>User: Сводка и карточки с бейджем «N сеансов»
+        end
+    end
+
+    User->>UI: Открывает событие и нажимает «Купить билет» у сеанса
+    UI->>ApiTk: GET /api/showings/{id}/ticket
+    ApiTk->>DB: getShowingWithEvent(id)
+    DB-->>ApiTk: Showing + Event
+    ApiTk->>Guard: validateTicketAccess(showing, now)
+
+    alt Отклонение А3: статус sold_out / archived или чужой домен
+        Guard-->>ApiTk: { ok: false, status: 409 | 400, code, message }
+        ApiTk-->>UI: HTTP 409 / 400 JSON
+        UI-->>User: Переход заблокирован, показана причина
+    else Основной ход: on_sale, дата в будущем, https://kostromakoncert.ru
+        Guard-->>ApiTk: { ok: true, operator, ticketUrl }
+        ApiTk-->>UI: HTTP 200 JSON { operator, ticketUrl }
+        UI-->>User: Модальное окно TicketModal (без alert)
+        User->>Op: Подтверждает переход на сайт оператора
+    end
